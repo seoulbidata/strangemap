@@ -147,9 +147,8 @@ export const en = {
   "now.ppltn": "~{n} people expected",
 
   // ── 관광코스 패널 ─────────────────────────────────────────────────────────
-  "course.forYou": "FOR YOU",
   "course.title": "Courses picked by Seoulro",
-  "course.subtitle": "Enjoy your trip around Seoul",
+  "course.subtitle": "Browse themed routes and their stops on the map",
   "course.emptyCategory": "No courses in this category yet.",
   "course.create": "Build My Own Course",
   "course.stat.distance": "Distance",

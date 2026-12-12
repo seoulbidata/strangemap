@@ -1548,7 +1548,7 @@ export default function MapView() {
 
       <AdSenseScript activeTab={sidebarActiveTab} pois={poisData} />
 
-      <div className="relative w-full h-full bg-[#FFFBF0]">
+      <div className="relative w-full h-full bg-map-paper">
         {/* 지도 */}
         <div className="absolute inset-0">
           <div ref={mapRef} style={{ width: "100%", height: "100%" }} />
@@ -1563,7 +1563,7 @@ export default function MapView() {
             onCourseReady={handleAICourseReady}
             myCourses={courseDrafts}
             onDeleteMyCourse={removeDraft}
-            activeCourseId={activeCourse?.id ?? null}
+            activeCourseId={detailCourse?.id ?? activeCourse?.id ?? null}
             onRouteFound={handleRouteFound}
             onRouteClear={clearRouteOverlay}
             presetDest={presetDest}
@@ -1582,7 +1582,7 @@ export default function MapView() {
           onClose={() => setSidebarActiveTab(null)}
           onSelectPOI={handleSelectPOI}
           onOpenCourse={handleOpenCourseDetail}
-          activeCourseId={activeCourse?.id ?? null}
+          activeCourseId={detailCourse?.id ?? activeCourse?.id ?? null}
           onRouteFound={handleRouteFound}
           onRouteClear={clearRouteOverlay}
           presetDest={presetDest}
@@ -1622,38 +1622,27 @@ export default function MapView() {
           />
           <button
             onClick={() => setShowSpots((v) => !v)}
-            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold shadow-md border transition-all whitespace-nowrap ${
+            aria-pressed={showSpots}
+            className={`flex min-h-10 items-center gap-2 px-3 rounded-lg text-sm font-semibold shadow-sm border border-map-line transition-colors whitespace-nowrap ${
               showSpots
-                ? "bg-[#D97706] text-white border-[#B45309]"
-                : "bg-white text-[#6B7280] border-[#FDECC8] hover:border-[#FE9C00] hover:text-[#FE9C00]"
+                ? "bg-map-selected text-map-accent"
+                : "map-glass-control text-map-secondary hover:bg-map-raised/70"
             }`}
           >
-            <Image
-              src="/sidebaricons/night.png"
-              alt=""
-              width={18}
-              height={18}
-              className="object-contain shrink-0"
-            />
+            <Image src="/sidebaricons/night.png" alt="" width={18} height={18} className="shrink-0 object-contain" />
             {t("map.spotToggle")}
           </button>
           <button
             onClick={requestUserLocation}
             disabled={!mapReady || locationStatus === "requesting"}
             title={t("map.moveToMyLocation")}
-            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold shadow-md border transition-all whitespace-nowrap disabled:opacity-60 ${
+            className={`flex min-h-10 items-center gap-2 px-3 rounded-lg text-sm font-semibold shadow-sm border border-map-line transition-colors whitespace-nowrap disabled:opacity-60 ${
               locationStatus === "granted"
-                ? "bg-[#DC2626] text-white border-[#B91C1C]"
-                : "bg-white text-[#1B3A6B] border-[#FDECC8] hover:border-[#DC2626] hover:text-[#DC2626]"
+                ? "bg-map-selected text-map-accent"
+                : "map-glass-control text-map-secondary hover:bg-map-raised/70"
             }`}
           >
-            <Image
-              src="/sidebaricons/mylocation.png"
-              alt=""
-              width={18}
-              height={18}
-              className="object-contain shrink-0"
-            />
+            <Image src="/sidebaricons/mylocation.png" alt="" width={18} height={18} className="shrink-0 object-contain" />
             {locationStatus === "requesting" ? t("map.locating") : t("map.myLocation")}
           </button>
         </div>
@@ -1684,7 +1673,7 @@ export default function MapView() {
         {/* 코스 범례 — 식사 슬롯이 있는 코스에서만. 마커·경로 색이 무엇을 뜻하는지 알려준다 */}
         {activeCourse?.stops.some(isMealStop) && !activeQuest && (
           <div
-            className="absolute z-20 flex items-center gap-3 px-3 py-2 rounded-xl bg-white/92 backdrop-blur-sm border border-[#E5E1D8] shadow-[0_2px_10px_rgba(20,30,50,0.12)] pointer-events-none"
+            className="absolute z-20 flex items-center gap-3 px-3 py-2 map-glass-control rounded-lg border border-map-line shadow-sm pointer-events-none"
             style={{
               left: isMobile ? 12 : sidebarActiveTab ? 72 + 320 + 12 : 72 + 12,
               bottom: isMobile ? 168 : 24,
@@ -1786,7 +1775,7 @@ export default function MapView() {
           <>
             <div className="fixed inset-0 z-40" onClick={() => setContextMenu(null)} />
             <div
-              className="fixed z-50 bg-white rounded-xl shadow-xl border border-[#E5E1D8] overflow-hidden"
+              className="map-glass-control fixed z-50 rounded-xl shadow-xl border border-map-line overflow-hidden"
               style={{ left: contextMenu.x, top: contextMenu.y }}
             >
               <button

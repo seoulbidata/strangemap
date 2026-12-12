@@ -480,7 +480,7 @@ export default function MyCoursePanel({ onCourseReady, myCourses, onOpenCourse, 
   }, [phase]);
 
   return (
-    <div className="flex flex-col h-full bg-[#FBFAF7]">
+    <div className="flex flex-col h-full">
       {/* 상단 — 뒤로 + 진행바 (홈 화면에서는 숨김) */}
       {phase !== "home" && (
         <div className="flex items-center gap-2.5 px-4 pt-4 pb-3">
@@ -488,7 +488,7 @@ export default function MyCoursePanel({ onCourseReady, myCourses, onOpenCourse, 
             aria-label={phase === "wizard" && idx > 0 ? "이전 질문" : "내가 만든 코스로"}
             onClick={() => (phase === "wizard" && idx > 0 ? go(idx - 1) : goHome())}
             disabled={phase === "loading"}
-            className="w-9 h-9 rounded-full border border-[#ECE8E0] bg-white text-[#16243C] flex items-center justify-center shrink-0 cursor-pointer transition-colors duration-200 hover:border-[#16243C] hover:bg-[#FBFAF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/50 disabled:opacity-30 disabled:cursor-default disabled:hover:bg-white"
+            className="w-9 h-9 rounded-full border border-map-line bg-white text-map-ink flex items-center justify-center shrink-0 cursor-pointer transition-colors duration-200 hover:border-[#16243C] hover:bg-map-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/50 disabled:opacity-30 disabled:cursor-default disabled:hover:bg-white"
           >
             <IconBack />
           </button>
@@ -498,7 +498,7 @@ export default function MyCoursePanel({ onCourseReady, myCourses, onOpenCourse, 
               style={{ width: phase === "wizard" ? `${progress}%` : "100%" }}
             />
           </div>
-          <span className="text-[11px] font-semibold text-[#8B8678] tabular-nums shrink-0 min-w-[42px] text-right">
+          <span className="text-[11px] font-semibold text-map-muted tabular-nums shrink-0 min-w-[42px] text-right">
             {phase === "wizard" ? `${idx + 1} / ${steps.length}` : phase === "loading" ? "생성 중" : "완료"}
           </span>
         </div>
@@ -527,8 +527,8 @@ export default function MyCoursePanel({ onCourseReady, myCourses, onOpenCourse, 
         ) : (
           <div key={idx} className="mcp-rise">
             <p className="text-[10px] font-bold tracking-[0.14em] text-[#2563EB] uppercase mb-2">나만의 코스</p>
-            <h1 className="text-[19px] leading-[1.3] tracking-[-0.01em] font-extrabold text-[#16243C]">{step.title}</h1>
-            {step.sub && <p className="mt-1.5 text-[12.5px] text-[#8B8678] leading-relaxed">{step.sub}</p>}
+            <h1 className="text-[19px] leading-[1.3] tracking-[-0.01em] font-extrabold text-map-ink">{step.title}</h1>
+            {step.sub && <p className="mt-1.5 text-[12.5px] text-map-muted leading-relaxed">{step.sub}</p>}
 
             {step.render === "window" ? (
               <WindowStep answers={answers} patch={patch} onNext={() => go(idx + 1)} />
@@ -576,11 +576,11 @@ export default function MyCoursePanel({ onCourseReady, myCourses, onOpenCourse, 
 // ── 공통 칩 스타일 — 연베이지 배경 위 화이트 칩 + 보더 (관광코스 필터와 동일 톤) ──
 function chipClass(on: boolean, extra = "") {
   return [
-    "cursor-pointer font-semibold transition-all duration-200 ease-out border",
+    "cursor-pointer font-semibold transition-colors duration-150 ease-out border",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/50 focus-visible:ring-offset-1",
     on
-      ? "bg-[#16243C] border-[#16243C] text-white shadow-[0_4px_14px_rgba(22,36,60,0.22)]"
-      : "bg-white border-[#ECE8E0] text-[#5C5950] hover:border-[#D6D1C7] hover:shadow-[0_1px_4px_rgba(0,0,0,0.06)]",
+      ? "bg-map-selected border-map-accent/35 text-map-accent"
+      : "bg-white border-map-line text-map-secondary hover:bg-map-raised",
     extra,
   ].join(" ");
 }
@@ -645,7 +645,7 @@ function MultiStep({
               style={{ animationDelay: `${i * 28}ms` }}
               className={chipClass(
                 on,
-                `mcp-chip px-4 py-3 rounded-full text-[13px] min-h-[44px] inline-flex items-center gap-1.5 ${capped ? "opacity-35 cursor-default hover:border-[#ECE8E0] hover:shadow-none" : ""}`,
+                `mcp-chip px-4 py-3 rounded-full text-[13px] min-h-[44px] inline-flex items-center gap-1.5 ${capped ? "opacity-35 cursor-default hover:border-map-line hover:shadow-none" : ""}`,
               )}
             >
               {c.label}
@@ -685,7 +685,7 @@ function WindowStep({
   };
   const row = (label: string, hours: number[], key: "start" | "end") => (
     <div className="mt-5">
-      <div className="text-[12px] font-bold text-[#8B8678] mb-2">{label}</div>
+      <div className="text-[12px] font-bold text-map-muted mb-2">{label}</div>
       <div className="flex flex-wrap gap-1.5">
         {hours.map((h) => {
           const on = answers[key] === h;
@@ -698,7 +698,7 @@ function WindowStep({
               onClick={() => setHour(key, h)}
               className={chipClass(
                 on,
-                `px-3.5 py-2.5 rounded-xl text-[12.5px] min-h-[40px] tabular-nums ${dis ? "opacity-30 cursor-default hover:border-[#ECE8E0] hover:shadow-none" : ""}`,
+                `px-3.5 py-2.5 rounded-xl text-[12.5px] min-h-[40px] tabular-nums ${dis ? "opacity-30 cursor-default hover:border-map-line hover:shadow-none" : ""}`,
               )}
             >
               {hh(h)}
@@ -740,11 +740,11 @@ function ConfirmStep({
 
   return (
     <>
-      <div className="mt-5 bg-white rounded-2xl px-4 py-1 border border-[#ECE8E0] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+      <div className="mt-5 bg-white rounded-2xl px-4 py-1 border border-map-line shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
         {rows.map(({ label, value }, i) => (
           <div key={label} className={`flex justify-between gap-3 py-2.5 text-[12.5px] ${i < rows.length - 1 ? "border-b border-[#F0EDE6]" : ""}`}>
-            <span className="text-[#8B8678] shrink-0">{label}</span>
-            <span className="font-semibold text-right text-[#16243C]">{value}</span>
+            <span className="text-map-muted shrink-0">{label}</span>
+            <span className="font-semibold text-right text-map-ink">{value}</span>
           </div>
         ))}
       </div>
@@ -759,7 +759,7 @@ function ConfirmStep({
         </p>
       )}
 
-      <label htmlFor="mcp-note" className="block mt-5 mb-1.5 text-[12px] font-bold text-[#8B8678]">
+      <label htmlFor="mcp-note" className="block mt-5 mb-1.5 text-[12px] font-bold text-map-muted">
         추가 요청 <span className="font-medium text-[#B5B0A6]">(선택)</span>
       </label>
       <textarea
@@ -767,7 +767,7 @@ function ConfirmStep({
         value={answers.note}
         onChange={(e) => setNote(e.target.value)}
         placeholder="예: 야경 보면서 마무리하고 싶어요"
-        className="w-full min-h-[70px] resize-y rounded-xl border border-[#ECE8E0] px-3 py-2.5 text-[12.5px] bg-white outline-none transition-colors duration-200 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 placeholder:text-[#B5B0A6]"
+        className="w-full min-h-[70px] resize-y rounded-xl border border-map-line px-3 py-2.5 text-[12.5px] bg-white outline-none transition-colors duration-200 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 placeholder:text-[#B5B0A6]"
       />
       <button type="button" onClick={onCreate} disabled={!quota.canCreate} className={`mt-4 ${BTN_PRIMARY}`}>
         {quota.canCreate ? "코스 만들기" : "오늘 횟수를 모두 사용했어요"}
@@ -789,7 +789,7 @@ function LoadingScreen({ ctx, displayIdx }: { ctx: StageCtx; displayIdx: number 
   return (
     <div className="mcp-rise pt-2">
       <p className="text-[10px] font-bold tracking-[0.14em] text-[#2563EB] uppercase mb-2">AI 코스 생성</p>
-      <h1 className="flex items-baseline flex-wrap text-[19px] leading-[1.3] tracking-[-0.01em] font-extrabold text-[#16243C]">
+      <h1 className="flex items-baseline flex-wrap text-[19px] leading-[1.3] tracking-[-0.01em] font-extrabold text-map-ink">
         <span>나만의 코스를 만들고 있어요</span>
         <span className="inline-flex gap-[3px] ml-1.5" aria-hidden>
           <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] mcp-dot motion-reduce:opacity-100" style={{ animationDelay: "0ms" }} />
@@ -797,7 +797,7 @@ function LoadingScreen({ ctx, displayIdx }: { ctx: StageCtx; displayIdx: number 
           <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] mcp-dot motion-reduce:opacity-100" style={{ animationDelay: "320ms" }} />
         </span>
       </h1>
-      <p className="mt-1.5 text-[12.5px] text-[#8B8678] leading-relaxed">
+      <p className="mt-1.5 text-[12.5px] text-map-muted leading-relaxed">
         {days > 1
           ? `${days}일 여행이라 조금 더 걸려요 · 최대 약 ${etaSec}초`
           : `실제 서울 데이터를 확인하며 만들고 있어요 · 최대 약 ${etaSec}초`}
@@ -859,7 +859,7 @@ function StageRow({
           className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${state === "done"
               ? "bg-[#16243C] text-white"
               : state === "active"
-                ? "bg-[#E9EDF4] text-[#16243C]"
+                ? "bg-[#E9EDF4] text-map-ink"
                 : "bg-[#F5F2EC] text-[#C7C2B6]"
             }`}
         >
@@ -868,13 +868,13 @@ function StageRow({
       </div>
       <div className="min-w-0 pt-1.5">
         <p
-          className={`text-[13.5px] font-bold transition-colors duration-300 ${state === "pending" ? "text-[#B5B0A6]" : "text-[#16243C]"
+          className={`text-[13.5px] font-bold transition-colors duration-300 ${state === "pending" ? "text-[#B5B0A6]" : "text-map-ink"
             }`}
         >
           {title}
         </p>
         {state === "active" && (
-          <p key={title} className="mcp-fade text-[12px] text-[#8B8678] mt-0.5 leading-snug" aria-live="polite">
+          <p key={title} className="mcp-fade text-[12px] text-map-muted mt-0.5 leading-snug" aria-live="polite">
             {sub}
           </p>
         )}
@@ -915,8 +915,8 @@ function HomeScreen({
     <div className="mcp-rise">
       {/* ① 기능 소개 — 이 탭이 무엇을 해주는지. 바로 아래가 생성 진입점 */}
       <p className="text-[10px] font-bold tracking-[0.14em] text-[#2563EB] uppercase mb-2">AI 코스 추천</p>
-      <h1 className="text-[20px] leading-[1.3] tracking-[-0.01em] font-bold text-[#16243C]">나만의 코스</h1>
-      <p className="mt-1.5 text-[12.5px] text-[#8B8678] leading-relaxed">
+      <h1 className="text-[20px] leading-[1.3] tracking-[-0.01em] font-bold text-map-ink">나만의 코스</h1>
+      <p className="mt-1.5 text-[12.5px] text-map-muted leading-relaxed">
         누구와 어디로 갈지 몇 가지만 고르면, 실시간 혼잡도까지 반영해 나에게 맞는 코스를 짜드려요.
       </p>
 
@@ -924,10 +924,10 @@ function HomeScreen({
 
       {/* ② 보관함 — 만들어둔 코스 목록 */}
       <div className="mt-7 flex items-baseline gap-1.5">
-        <h2 className="text-[15px] font-bold tracking-[-0.01em] text-[#16243C]">내가 만든 코스</h2>
+        <h2 className="text-[15px] font-bold tracking-[-0.01em] text-map-ink">내가 만든 코스</h2>
         {!empty && <span className="text-[12px] font-bold text-[#B5B0A6] tabular-nums">{courses.length}</span>}
       </div>
-      <p className="mt-1 text-[12px] text-[#8B8678] leading-relaxed">
+      <p className="mt-1 text-[12px] text-map-muted leading-relaxed">
         {empty ? "만든 코스는 여기에 보관돼요." : "지도에서 다시 보고 싶은 코스를 눌러보세요."}
       </p>
 
@@ -977,8 +977,8 @@ function EmptyStorage() {
       <div className="w-14 h-14 rounded-2xl bg-[#EFF4FF] flex items-center justify-center">
         <Image src="/sidebaricons/archive.png" alt="" width={28} height={28} className="w-7 h-7 object-contain" />
       </div>
-      <p className="mt-3.5 text-[13.5px] font-bold text-[#16243C]">아직 보관한 코스가 없어요</p>
-      <p className="mt-1.5 text-[12px] text-[#8B8678] leading-relaxed">
+      <p className="mt-3.5 text-[13.5px] font-bold text-map-ink">아직 보관한 코스가 없어요</p>
+      <p className="mt-1.5 text-[12px] text-map-muted leading-relaxed">
         누구와, 어디로, 무엇을.
         <br />
         몇 가지만 고르면 코스를 짜드려요.
@@ -997,14 +997,14 @@ function CreateEntryCard({ onClick, emphasis, quota }: { onClick: () => void; em
         type="button"
         onClick={onClick}
         disabled={exhausted}
-        className={`mt-5 w-full flex items-center gap-3 rounded-2xl border bg-[#F1F3F7] px-3.5 py-3 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/30 enabled:cursor-pointer enabled:hover:bg-[#E7EAF1] enabled:hover:border-[#C3CBDA] disabled:opacity-45 disabled:cursor-default ${emphasis ? "border-[#C3CBDA] shadow-[0_4px_16px_rgba(22,36,60,0.12)]" : "border-[#DBE0E9]"
+        className={`mt-5 w-full flex items-center gap-3 rounded-2xl border bg-map-paper px-3.5 py-3 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/30 enabled:cursor-pointer enabled:hover:bg-[#E7EAF1] enabled:hover:border-[#C3CBDA] disabled:opacity-45 disabled:cursor-default ${emphasis ? "border-[#C3CBDA] bg-map-selected" : "border-[#DBE0E9]"
           }`}
       >
-        <span className="w-9 h-9 shrink-0 rounded-xl bg-white flex items-center justify-center shadow-[0_2px_6px_rgba(22,36,60,0.12)]">
+        <span className="w-9 h-9 shrink-0 rounded-xl bg-white flex items-center justify-center">
           <Image src="/sidebaricons/agent.png" alt="" width={20} height={20} className="w-5 h-5 object-contain" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[13.5px] font-bold text-[#16243C]">새 코스 만들기</span>
+          <span className="block text-[13.5px] font-bold text-map-ink">새 코스 만들기</span>
           <span className="block mt-0.5 text-[11.5px] text-[#6C7688] leading-snug">
             {exhausted ? "오늘 만들 수 있는 코스를 다 썼어요" : "오늘의 서울 데이터로 코스를 짜드려요"}
           </span>
@@ -1029,7 +1029,7 @@ function QuotaNotice({ quota, className = "mt-2.5" }: { quota: Quota; className?
   const exhausted = !quota.canCreate;
   return (
     <p
-      className={`${className} flex items-center gap-1.5 text-[11.5px] leading-relaxed rounded-xl px-3 py-2 ${exhausted ? "bg-[#FEF0F0] text-[#B4453C]" : "bg-[#F4F2ED] text-[#8B8678]"
+      className={`${className} flex items-center gap-1.5 text-[11.5px] leading-relaxed rounded-xl px-3 py-2 ${exhausted ? "bg-[#FEF0F0] text-[#B4453C]" : "bg-[#F4F2ED] text-map-muted"
         }`}
     >
       <span className="font-bold tabular-nums">
@@ -1099,10 +1099,8 @@ function MyCourseCard({
   return (
     <div
       style={{ animationDelay: `${index * 40}ms` }}
-      className={`mcp-chip rounded-[18px] bg-white overflow-hidden transition-shadow duration-200 ${isActive
-          ? "shadow-[0_0_0_2px_#16243C,0_8px_24px_rgba(22,36,60,0.14)]"
-          : "shadow-[0_2px_10px_rgba(20,30,50,0.06)] hover:shadow-[0_8px_24px_rgba(20,30,50,0.12)]"
-        }`}
+      data-active={isActive}
+      className="map-glass-card map-glass-lift mcp-chip rounded-xl border overflow-hidden"
     >
       {/* 본문 — 누르면 지도에 그린다 */}
       <button
@@ -1115,12 +1113,12 @@ function MyCourseCard({
         <RouteThumb course={course} />
 
         <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-1.5 text-[10.5px] text-[#A8A398]">
+          <span className="flex items-center gap-1.5 text-[10.5px] text-map-muted">
             {created && <span>{created}</span>}
             {isActive && (
               <>
                 {created && <span className="text-[#E0DBD1]">·</span>}
-                <span className="flex items-center gap-1 font-bold text-[#16243C]">
+                <span className="flex items-center gap-1 font-bold text-map-ink">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />
                   지도에 표시중
                 </span>
@@ -1128,12 +1126,12 @@ function MyCourseCard({
             )}
           </span>
 
-          <span className="block mt-1 text-[13.5px] font-bold text-[#16243C] leading-snug line-clamp-2 transition-colors group-hover:text-[#3A4A66]">
+          <span className="block mt-1 text-[13.5px] font-bold text-map-ink leading-snug line-clamp-2 transition-colors group-hover:text-[#3A4A66]">
             {course.title}
           </span>
 
           {/* 식사 슬롯은 "곳" 수에 넣지 않고 따로 센다 — 장소 4곳인 코스가 6곳으로 보이면 안 된다 */}
-          <span className="block mt-1 text-[11px] text-[#8B8678] tabular-nums">
+          <span className="block mt-1 text-[11px] text-map-muted tabular-nums">
             {placeStopCount(course)}곳
             {mealCount > 0 && (
               <>
@@ -1157,7 +1155,7 @@ function MyCourseCard({
       {shown.length > 0 && (
         <div className="px-3 pb-2.5 -mt-0.5 flex flex-wrap gap-1.5">
           {shown.map((c) => (
-            <span key={c} className="text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-[#F4F2EC] text-[#8B8678]">
+            <span key={c} className="text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-[#F4F2EC] text-map-muted">
               {c}
             </span>
           ))}
@@ -1173,11 +1171,11 @@ function MyCourseCard({
       <div className="border-t border-[#F2EFE8]">
         {confirming ? (
           <div className="mcp-fade flex items-center gap-2 px-3 py-2">
-            <p className="min-w-0 flex-1 text-[11px] text-[#8B8678] leading-snug">삭제하면 되돌릴 수 없어요</p>
+            <p className="min-w-0 flex-1 text-[11px] text-map-muted leading-snug">삭제하면 되돌릴 수 없어요</p>
             <button
               type="button"
               onClick={onCancelDelete}
-              className="shrink-0 px-2.5 py-1.5 rounded-lg text-[11.5px] font-bold text-[#5C5950] cursor-pointer transition-colors hover:bg-[#F4F2EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/30"
+              className="shrink-0 px-2.5 py-1.5 rounded-lg text-[11.5px] font-bold text-map-secondary cursor-pointer transition-colors hover:bg-[#F4F2EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/30"
             >
               취소
             </button>
@@ -1195,7 +1193,7 @@ function MyCourseCard({
               type="button"
               onClick={onToggle}
               aria-expanded={expanded}
-              className="flex-1 flex items-center justify-center gap-1 py-2.5 text-[11.5px] font-bold text-[#8B8678] cursor-pointer transition-colors hover:bg-[#FBFAF7] hover:text-[#16243C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/25 focus-visible:ring-inset"
+              className="flex-1 flex items-center justify-center gap-1 py-2.5 text-[11.5px] font-bold text-map-muted cursor-pointer transition-colors hover:bg-map-paper hover:text-map-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/25 focus-visible:ring-inset"
             >
               만든 조건
               <span className={`transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} aria-hidden>
@@ -1223,19 +1221,19 @@ function MyCourseCard({
       {expanded && !confirming && (
         <div className="mcp-fade px-3 pb-3">
           {choices.length > 0 ? (
-            <dl className="rounded-xl bg-[#FBFAF7] border border-[#F2EFE8] px-3 py-0.5">
+            <dl className="rounded-xl bg-map-paper border border-[#F2EFE8] px-3 py-0.5">
               {choices.map(({ label, value }, i) => (
                 <div
                   key={label}
                   className={`flex justify-between gap-3 py-2 text-[11.5px] ${i < choices.length - 1 ? "border-b border-[#F2EFE8]" : ""}`}
                 >
-                  <dt className="text-[#8B8678] shrink-0">{label}</dt>
-                  <dd className="font-semibold text-right text-[#16243C]">{value}</dd>
+                  <dt className="text-map-muted shrink-0">{label}</dt>
+                  <dd className="font-semibold text-right text-map-ink">{value}</dd>
                 </div>
               ))}
             </dl>
           ) : (
-            <p className="text-[11.5px] text-[#A8A398] leading-relaxed">만든 조건이 기록되지 않은 코스예요.</p>
+            <p className="text-[11.5px] text-map-muted leading-relaxed">만든 조건이 기록되지 않은 코스예요.</p>
           )}
         </div>
       )}
@@ -1329,7 +1327,7 @@ function RouteThumb({ course }: { course: ThemeCourse }) {
         </svg>
       )}
       {multiDay && (
-        <span className="absolute left-1 bottom-1 px-1.5 py-[1px] rounded-md bg-white/90 text-[9.5px] font-bold text-[#16243C] tabular-nums">
+        <span className="absolute left-1 bottom-1 px-1.5 py-[1px] rounded-md bg-white/90 text-[9.5px] font-bold text-map-ink tabular-nums">
           {byDay.size}일
         </span>
       )}
@@ -1348,16 +1346,16 @@ function DoneScreen({ course, quota, onRestart, onGoHome }: { course: ThemeCours
       <div className="w-12 h-12 rounded-full bg-[#EAF2FF] flex items-center justify-center text-[#2563EB]">
         <IconCheck className="w-6 h-6" />
       </div>
-      <h1 className="mt-4 text-[19px] font-extrabold tracking-[-0.01em] text-[#16243C]">코스를 지도에 그렸어요</h1>
-      <p className="mt-1.5 text-[12.5px] text-[#8B8678] leading-relaxed">
+      <h1 className="mt-4 text-[19px] font-extrabold tracking-[-0.01em] text-map-ink">코스를 지도에 그렸어요</h1>
+      <p className="mt-1.5 text-[12.5px] text-map-muted leading-relaxed">
         오른쪽 상세 패널에서 일정·장소별 추천 이유를 확인하고, 지도에서 코스 경로와 추천식당을 확인해 보세요.
         만든 코스는 &lsquo;내가 만든 코스&rsquo;에 보관돼요.
       </p>
 
       {course && (
-        <div className="mt-4 rounded-2xl bg-white border border-[#ECE8E0] px-4 py-3">
-          <p className="text-[13.5px] font-bold text-[#16243C] leading-snug">{course.title}</p>
-          <p className="mt-1 text-[11.5px] text-[#8B8678] tabular-nums">
+        <div className="mt-4 rounded-lg bg-white border border-map-line px-4 py-3">
+          <p className="text-[13.5px] font-bold text-map-ink leading-snug">{course.title}</p>
+          <p className="mt-1 text-[11.5px] text-map-muted tabular-nums">
             장소 {places}곳
             {meals > 0 && (
               <>
@@ -1396,8 +1394,8 @@ function ErrorScreen({ quota, onRetry, onBack }: { quota: Quota; onRetry: () => 
       <div className="w-12 h-12 rounded-full bg-[#FEF0F0] flex items-center justify-center text-[#DC2626]">
         <IconAlert className="w-6 h-6" />
       </div>
-      <h1 className="mt-4 text-[19px] font-extrabold tracking-[-0.01em] text-[#16243C]">코스를 만들지 못했어요</h1>
-      <p className="mt-1.5 text-[12.5px] text-[#8B8678] leading-relaxed">
+      <h1 className="mt-4 text-[19px] font-extrabold tracking-[-0.01em] text-map-ink">코스를 만들지 못했어요</h1>
+      <p className="mt-1.5 text-[12.5px] text-map-muted leading-relaxed">
         AI 서버 응답이 원활하지 않아요. 잠시 후 다시 시도하거나 조건을 바꿔보세요.
       </p>
       {/* 실패한 호출은 횟수를 돌려받으므로 보통 다시 시도할 수 있다 */}
@@ -1414,9 +1412,9 @@ function ErrorScreen({ quota, onRetry, onBack }: { quota: Quota; onRetry: () => 
 
 // ── 공용 버튼 스타일 — 앱 공통 톤(다크네이비 #16243C + rounded-2xl) ─────────
 const BTN_PRIMARY =
-  "w-full py-3.5 rounded-2xl bg-[#16243C] text-white text-[14px] font-semibold cursor-pointer shadow-[0_6px_20px_rgba(22,36,60,0.22)] transition-colors duration-200 enabled:hover:bg-[#1E2F4D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/40 focus-visible:ring-offset-2 disabled:opacity-35 disabled:cursor-default disabled:shadow-none";
+  "w-full py-3.5 rounded-lg bg-map-ink text-white text-[14px] font-semibold cursor-pointer transition-colors duration-200 enabled:hover:bg-[#1E2F4D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/40 focus-visible:ring-offset-2 disabled:opacity-35 disabled:cursor-default disabled:shadow-none";
 const BTN_SECONDARY =
-  "w-full py-3.5 rounded-2xl bg-white border border-[#ECE8E0] text-[#5C5950] text-[14px] font-semibold cursor-pointer transition-colors duration-200 hover:border-[#D6D1C7] hover:bg-[#FBFAF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/30";
+  "w-full py-3.5 rounded-lg bg-white border border-map-line text-map-secondary text-[14px] font-semibold cursor-pointer transition-colors duration-200 hover:border-[#D6D1C7] hover:bg-map-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/30";
 
 // ── 공용 '다음' 버튼 ─────────────────────────────────────────────────────
 function NextButton({ disabled, onClick, label }: { disabled: boolean; onClick: () => void; label?: string }) {

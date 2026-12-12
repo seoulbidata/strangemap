@@ -55,12 +55,12 @@ export default function SeoulSpotPanel({ pois, onSelectPOI }: Props) {
       {/* 목록 */}
       <div className="flex-1 overflow-y-auto no-scrollbar px-5 pt-2 pb-4">
         {spotPOIs.length === 0 ? (
-          <p className="text-[13px] text-[#A8A398] text-center mt-16 leading-relaxed">
+          <p className="text-[13px] text-map-muted text-center mt-16 leading-relaxed">
             {t("spot.empty")}
           </p>
         ) : (
           <>
-            <p className="text-[11px] text-[#A8A398] pb-3">{t("spot.count", { n: spotPOIs.length })}</p>
+            <p className="text-[11px] text-map-muted pb-3">{t("spot.count", { n: spotPOIs.length })}</p>
             <div className="space-y-5">
               {spotPOIs.map((poi, i) => (
                 <Fragment key={poi.id}>
@@ -110,10 +110,10 @@ function SeoulSpotCard({ poi, onSelect }: { poi: POIItem; onSelect: () => void }
 
       {/* 본문 */}
       <div className="px-5 pt-4 pb-5">
-        <h3 className="text-[18px] font-semibold leading-snug tracking-[-0.01em] line-clamp-2 text-[#16243C] group-hover:text-[#1E2F4D] transition-colors duration-150">
+        <h3 className="text-[18px] font-semibold leading-snug tracking-[-0.01em] line-clamp-2 text-map-ink group-hover:text-[#1E2F4D] transition-colors duration-150">
           {localizedPlaceName(poi.name, locale)}
         </h3>
-        <p className="text-[13px] text-[#9A958A] mt-1.5 line-clamp-1">{poi.place}</p>
+        <p className="text-[13px] text-map-muted mt-1.5 line-clamp-1">{poi.place}</p>
       </div>
     </FeedCard>
   );

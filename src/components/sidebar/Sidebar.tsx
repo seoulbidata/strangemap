@@ -87,9 +87,9 @@ export default function Sidebar({
   return (
     <div className="fixed left-0 top-0 bottom-0 z-20 flex pointer-events-none overflow-x-hidden">
       {/* 아이콘 스트립 */}
-      <div className="w-[72px] bg-white border-r border-[#FDECC8] flex flex-col shadow-sm pointer-events-auto">
+      <div className="map-glass-panel w-[72px] border-r border-map-line flex flex-col pointer-events-auto">
         {/* 로고 */}
-        <div className="h-16 flex items-center justify-center border-b border-[#FDECC8] shrink-0">
+        <div className="h-16 flex items-center justify-center border-b border-map-line shrink-0">
           <Image src="/icons/logo.png" alt="서울로" width={48} height={48} className="rounded-lg" priority />
         </div>
 
@@ -103,14 +103,15 @@ export default function Sidebar({
                 key={tab.id}
                 onClick={() => toggle(tab.id)}
                 title={label}
-                className={`w-14 h-14 rounded-xl flex flex-col items-center justify-center gap-1 transition-all ${
+                aria-pressed={isActive}
+                className={`w-16 h-14 rounded-lg flex flex-col items-center justify-center gap-1 transition-colors focus-visible:outline-2 focus-visible:outline-map-accent ${
                   isActive
-                    ? "bg-[#FE9C00] shadow-md"
-                    : "hover:bg-[#FFF8E7]"
+                    ? "bg-map-selected text-map-accent"
+                    : "text-map-secondary hover:bg-map-raised"
                 }`}
               >
-                <Image src={tab.icon} alt={label} width={28} height={28} className="object-contain" />
-                <span className="text-[10px] font-medium leading-tight line-clamp-2 w-full text-center px-0.5 text-[#2F4F4F]">
+                <Image src={tab.icon} alt="" width={28} height={28} className="shrink-0 object-contain" />
+                <span className="text-[11px] font-medium leading-tight line-clamp-2 w-full text-center px-0.5">
                   {label}
                 </span>
               </button>
@@ -122,7 +123,7 @@ export default function Sidebar({
 
       {/* 패널 — 나만의 코스를 제외한 탭은 활성 시에만 마운트 */}
       {activeTab && activeTab !== "myCourse" && (
-        <div className="w-80 bg-white border-r border-[#FDECC8] flex flex-col shadow-lg pointer-events-auto animate-slide-in overflow-hidden">
+        <div className="map-glass-panel w-80 border-r border-map-line flex flex-col pointer-events-auto animate-slide-in overflow-hidden">
           {activeTab === "search" && (
             <SearchPanel pois={pois} onSelectPOI={onSelectPOI} />
           )}
@@ -160,7 +161,7 @@ export default function Sidebar({
           비활성 탭일 때는 CSS(display:none)로만 숨긴다. display:none 은 언마운트가 아니라
           리더 루프·진행 상태(phase/doneIdx)가 그대로 살아있어 백그라운드로 생성이 이어진다. */}
       <div
-        className={`w-80 bg-white border-r border-[#FDECC8] flex-col shadow-lg pointer-events-auto overflow-hidden ${
+        className={`map-glass-panel w-80 border-r border-map-line flex-col pointer-events-auto overflow-hidden ${
           activeTab === "myCourse" ? "flex animate-slide-in" : "hidden"
         }`}
       >

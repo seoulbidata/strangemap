@@ -260,9 +260,9 @@ export default function SearchPanel({ pois, onSelectPOI }: Props) {
   return (
     <FeedShell>
       {/* 헤더 */}
-      <div className="px-6 pt-7 pb-5 md:block hidden">
-        <h2 className="text-[22px] font-bold text-[#16243C] leading-tight tracking-[-0.01em]">{t("search.title")}</h2>
-        <p className="text-[13px] text-[#8B8678] mt-1">{t("search.subtitle")}</p>
+      <div className="px-5 pt-6 pb-4 md:block hidden">
+        <h2 className="text-[22px] font-bold text-map-ink leading-tight text-balance">{t("search.title")}</h2>
+        <p className="text-[13px] text-map-muted mt-1">{t("search.subtitle")}</p>
       </div>
 
       {/* 검색 입력 + 필터 */}
@@ -274,12 +274,12 @@ export default function SearchPanel({ pois, onSelectPOI }: Props) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("search.placeholder")}
-            className="w-full pl-10 pr-9 py-2.5 text-[14px] rounded-2xl bg-white border border-[#ECE8E0] text-[#16243C] placeholder:text-[#B8B3A8] focus:outline-none focus:border-[#16243C] transition-colors"
+            className="w-full pl-10 pr-9 py-2.5 text-[14px] rounded-lg bg-white border border-map-line text-map-ink placeholder:text-[#B8B3A8] focus:outline-none focus:border-[#16243C] transition-colors"
           />
           {query && (
             <button
               onClick={() => setQuery("")}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#B8B3A8] hover:text-[#5C5950]"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#B8B3A8] hover:text-map-secondary"
             >
               ✕
             </button>
@@ -293,10 +293,11 @@ export default function SearchPanel({ pois, onSelectPOI }: Props) {
               <button
                 key={f.id}
                 onClick={() => setFilter(f.id)}
-                className={`px-3.5 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap transition-all ${
+                aria-pressed={active}
+                className={`px-3.5 py-2 rounded-lg border text-[13px] font-semibold whitespace-nowrap transition-colors ${
                   active
-                    ? "bg-[#16243C] text-white shadow-[0_3px_10px_rgba(22,36,60,0.18)]"
-                    : "bg-white text-[#5C5950] border border-[#ECE8E0] hover:border-[#D6D1C7]"
+                    ? "bg-map-selected text-map-accent border-map-line"
+                    : "bg-white text-map-secondary border-map-line hover:bg-map-raised"
                 }`}
               >
                 {f.label}
@@ -312,12 +313,12 @@ export default function SearchPanel({ pois, onSelectPOI }: Props) {
         {query.trim() ? (
           results.length === 0 ? (
             <div className="py-16 text-center space-y-1">
-              <p className="text-[14px] text-[#7C7870] font-medium">{t("search.noResults")}</p>
-              <p className="text-[12px] text-[#A8A398]">{t("search.tryOther")}</p>
+              <p className="text-[14px] text-map-secondary font-medium">{t("search.noResults")}</p>
+              <p className="text-[12px] text-map-muted">{t("search.tryOther")}</p>
             </div>
           ) : (
             <div className="pt-1">
-              <p className="text-[12px] text-[#8B8678] font-semibold pb-2">{t("search.resultCount", { n: results.length })}</p>
+              <p className="text-[12px] text-map-muted font-semibold pb-2">{t("search.resultCount", { n: results.length })}</p>
               <div className="space-y-2.5">
                 {results.map((poi) => (
                   <SearchResultRow key={poi.id} poi={poi} locale={locale} onSelect={() => onSelectPOI(poi)} />
@@ -354,7 +355,7 @@ export default function SearchPanel({ pois, onSelectPOI }: Props) {
                 subtitle={t(BUCKET_HEADLINE[ctx.bucket].subtitle)}
               />
               {timeRecos.length === 0 ? (
-                <p className="text-[13px] text-[#A8A398] py-2">{t("search.noReco")}</p>
+                <p className="text-[13px] text-map-muted py-2">{t("search.noReco")}</p>
               ) : (
                 <div className="space-y-4">
                   {timeRecos.map((poi) => (
@@ -381,8 +382,8 @@ export default function SearchPanel({ pois, onSelectPOI }: Props) {
 function SectionHeading({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <div>
-      <h3 className="text-[16px] font-bold text-[#16243C] tracking-[-0.01em]">{title}</h3>
-      <p className="text-[12px] text-[#8B8678] mt-0.5">{subtitle}</p>
+      <h3 className="text-[16px] font-bold text-map-ink tracking-[-0.01em]">{title}</h3>
+      <p className="text-[12px] text-map-muted mt-0.5">{subtitle}</p>
     </div>
   );
 }
@@ -391,16 +392,16 @@ function LocationPrompt({ status, onRequest }: { status: LocStatus; onRequest: (
   const { t } = useLocale();
   if (status === "denied") {
     return (
-      <div className="rounded-[22px] bg-white p-5 text-center shadow-[0_6px_24px_rgba(20,30,50,0.07)]">
-        <p className="text-[13px] text-[#7C7870]">{t("search.locDenied")}</p>
-        <p className="text-[12px] text-[#A8A398] mt-1">{t("search.locDeniedHint")}</p>
+      <div className="rounded-xl border border-map-line bg-white p-5 text-center">
+        <p className="text-[13px] text-map-secondary">{t("search.locDenied")}</p>
+        <p className="text-[12px] text-map-muted mt-1">{t("search.locDeniedHint")}</p>
       </div>
     );
   }
   if (status === "unavailable") {
     return (
-      <div className="rounded-[22px] bg-white p-5 text-center shadow-[0_6px_24px_rgba(20,30,50,0.07)]">
-        <p className="text-[13px] text-[#7C7870]">{t("search.locUnavailable")}</p>
+      <div className="rounded-xl border border-map-line bg-white p-5 text-center">
+        <p className="text-[13px] text-map-secondary">{t("search.locUnavailable")}</p>
       </div>
     );
   }
@@ -408,9 +409,9 @@ function LocationPrompt({ status, onRequest }: { status: LocStatus; onRequest: (
     <button
       onClick={onRequest}
       disabled={status === "requesting"}
-      className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-white border border-[#ECE8E0] text-[13px] font-semibold text-[#5C5950] hover:border-[#D6D1C7] transition-colors disabled:opacity-60"
+      className="w-full flex items-center justify-center gap-2 py-3.5 rounded-lg bg-white border border-map-line text-[13px] font-semibold text-map-secondary hover:border-[#D6D1C7] transition-colors disabled:opacity-60"
     >
-      <PinIcon className="w-4 h-4 text-[#16243C]" />
+      <PinIcon className="w-4 h-4 text-map-ink" />
       {status === "requesting" ? t("search.locRequesting") : t("search.locRequest")}
     </button>
   );
@@ -430,21 +431,21 @@ function RecoCard({
   const isSpot = poi.source === "spot";
   const isNight = isNightSpot(poi);
   return (
-    <div className="group relative rounded-[22px] bg-white overflow-hidden transition-all duration-200 hover:-translate-y-0.5 shadow-[0_6px_24px_rgba(20,30,50,0.07)] hover:shadow-[0_14px_40px_rgba(20,30,50,0.14)]">
+    <div className="map-glass-card map-glass-lift group relative rounded-xl border overflow-hidden">
       <button onClick={onSelect} className="w-full text-left block">
         <div className="h-[132px] max-md:h-[108px] overflow-hidden relative bg-[#F4F2EC]">
           {poi.thumbnail ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={poi.thumbnail} alt={poi.name} className="w-full h-full object-cover" />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-[#16243C] to-[#33486E] flex items-center justify-center">
-              <span className="text-[11px] text-white/70 text-center px-4 leading-tight">{poi.name}</span>
+            <div className="w-full h-full bg-map-raised flex items-center justify-center">
+              <span className="text-[11px] text-map-muted text-center px-4 leading-tight">{poi.name}</span>
             </div>
           )}
           {isNight && <div className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent" />}
           <span
             className={`absolute top-2.5 right-2.5 text-[11px] font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm ${
-              isNight ? "bg-black/40 text-white/90" : "bg-white/90 text-[#16243C]"
+              isNight ? "bg-black/40 text-white/90" : "bg-white/90 text-map-ink"
             }`}
           >
             {categoryLabel(
@@ -455,17 +456,17 @@ function RecoCard({
         </div>
 
         <div className="px-5 py-3.5 max-md:py-3">
-          <p className="text-[15px] font-semibold text-[#16243C] leading-snug line-clamp-2 group-hover:text-[#1E2F4D] transition-colors">
+          <p className="text-[15px] font-semibold text-map-ink leading-snug line-clamp-2 group-hover:text-[#1E2F4D] transition-colors">
             {localizedPlaceName(poi.name, locale)}
           </p>
-          <p className="text-[12.5px] text-[#9A958A] mt-1 truncate">{poi.place}</p>
-          {poi.date && <p className="text-[11.5px] text-[#A8A398] mt-0.5 truncate">{poi.date}</p>}
+          <p className="text-[12.5px] text-map-muted mt-1 truncate">{poi.place}</p>
+          {poi.date && <p className="text-[11.5px] text-map-muted mt-0.5 truncate">{poi.date}</p>}
           {chips.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mt-2.5">
               {chips.map((c) => (
                 <span
                   key={c}
-                  className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F4F2EC] text-[#5C5950]"
+                  className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F4F2EC] text-map-secondary"
                 >
                   {c}
                 </span>
@@ -483,19 +484,19 @@ function SearchResultRow({ poi, locale, onSelect }: { poi: POIItem; locale: Loca
   return (
     <button
       onClick={onSelect}
-      className="w-full flex items-start gap-3 px-4 py-3.5 rounded-2xl bg-white shadow-[0_4px_16px_rgba(20,30,50,0.06)] hover:shadow-[0_10px_28px_rgba(20,30,50,0.12)] transition-all text-left"
+      className="w-full flex items-start gap-3 px-4 py-3.5 map-glass-card map-glass-lift rounded-xl border text-left"
     >
       <span
         className="w-2 h-2 rounded-full shrink-0 mt-1.5"
         style={{ background: poi.source === "spot" ? "#D97706" : "#2563EB" }}
       />
       <div className="flex-1 min-w-0">
-        <p className="text-[14px] font-semibold text-[#16243C] truncate">{localizedPlaceName(poi.name, locale)}</p>
-        <p className="text-[12px] text-[#9A958A] mt-0.5 truncate">
+        <p className="text-[14px] font-semibold text-map-ink truncate">{localizedPlaceName(poi.name, locale)}</p>
+        <p className="text-[12px] text-map-muted mt-0.5 truncate">
           {categoryLabel(poi.category, locale)} · {poi.place}
         </p>
       </div>
-      <span className="text-[11px] font-semibold text-[#A8A398] shrink-0 mt-0.5">
+      <span className="text-[11px] font-semibold text-map-muted shrink-0 mt-0.5">
         {poi.source === "spot" ? t("search.badge.spot") : t("search.badge.culture")}
       </span>
     </button>

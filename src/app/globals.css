@@ -21,6 +21,15 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-seoul-alrim);
   --font-display: var(--font-orbitron);
+  --color-map-paper: #f8f7f3;
+  --color-map-surface: #fff;
+  --color-map-raised: #f0eee8;
+  --color-map-line: #e5e1d8;
+  --color-map-ink: #202722;
+  --color-map-secondary: #515952;
+  --color-map-muted: #64695f;
+  --color-map-accent: #865008;
+  --color-map-selected: #f7eddd;
 }
 
 html, body {
@@ -39,13 +48,101 @@ body:has(> .app-shell) {
   overflow: hidden;
 }
 
+@media (width < 48rem) {
+  .app-shell:has(.mobile-map-sheet[data-open="true"], .map-course-detail) .fb-fab { visibility: hidden; }
+}
+
+@media (width >= 48rem) {
+  .app-shell:has(.map-course-detail) .fb-fab { right: calc(440px + 24px); }
+}
+
+@layer components {
+  .map-glass-panel {
+    background-color: var(--color-map-paper);
+  }
+
+  .map-glass-control,
+  .map-glass-card {
+    background-color: var(--color-map-surface);
+  }
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .map-glass-panel,
+    .map-glass-control {
+      --map-glass-blur: 16px;
+      background-color: transparent;
+      background-image: linear-gradient(145deg, rgb(255 255 255 / 94%), rgb(248 247 243 / 84%));
+      -webkit-backdrop-filter: blur(var(--map-glass-blur)) saturate(135%);
+      backdrop-filter: blur(var(--map-glass-blur)) saturate(135%);
+    }
+
+    .map-glass-control {
+      --map-glass-blur: 12px;
+      background-image: linear-gradient(145deg, rgb(255 255 255 / 94%), rgb(248 247 243 / 74%));
+    }
+
+    .map-glass-card {
+      background-color: transparent;
+      background-image: linear-gradient(145deg, rgb(255 255 255 / 98%), rgb(255 255 255 / 76%));
+    }
+  }
+
+  .map-glass-lift {
+    border-color: var(--color-map-line);
+    box-shadow: 0 6px 24px rgb(20 30 50 / 7%);
+    transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 150ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .map-glass-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px rgb(20 30 50 / 14%);
+    }
+  }
+
+  .map-glass-lift:is([aria-current="true"], [data-active="true"]) {
+    transform: translateY(-2px);
+    background-color: var(--color-map-selected);
+    background-image: none;
+    border-color: color-mix(in srgb, var(--color-map-accent) 34%, transparent);
+    box-shadow: 0 10px 32px rgb(22 36 60 / 18%);
+  }
+
+  .map-course-detail {
+    animation: course-detail-enter 200ms ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .map-glass-lift { transition: none; }
+    .map-glass-lift:is(:hover, [aria-current="true"], [data-active="true"]) { transform: none; }
+    .map-course-detail { animation: none; }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .map-glass-panel,
+    .map-glass-control,
+    .map-glass-card {
+      background-color: var(--color-map-surface);
+      background-image: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .map-glass-panel { background-color: var(--color-map-paper); }
+  }
+}
+
+@keyframes course-detail-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
 /* 버튼/인풋 등 폼 요소는 폰트를 상속하지 않으므로 명시 */
 button, input, select, textarea {
   font-family: inherit;
 }
 
-/* 모닝 옐로우 스크롤바 */
-.thin-scroll::-webkit-scrollbar-thumb { background: #FDECC8; border-radius: 2px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: #d9d6cc; border-radius: 2px; }
 
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(6px); }

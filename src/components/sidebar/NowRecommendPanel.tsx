@@ -50,7 +50,7 @@ function formatPpltn(n: number, locale: Locale): string {
 
 function UsersIcon() {
   return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" className="text-[#A8A398]">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" className="text-map-muted">
       <circle cx="9" cy="8" r="3.2" stroke="currentColor" strokeWidth="1.7" />
       <path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
       <path d="M16 6.2a3 3 0 0 1 0 5.6M17.5 19c0-2.4-1-4-2.5-4.6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
@@ -127,17 +127,17 @@ export default function NowRecommendPanel({ onSelectPOI }: Props) {
   return (
     <FeedShell>
       {/* 헤더 */}
-      <div className="px-6 pt-7 pb-5 md:block hidden">
-        <h2 className="text-[22px] font-bold text-[#16243C] leading-tight tracking-[-0.01em]">{t("now.title")}</h2>
+      <div className="px-5 pt-6 pb-4 md:block hidden">
+        <h2 className="text-[22px] font-bold text-map-ink leading-tight text-balance">{t("now.title")}</h2>
         <div className="flex items-center justify-between mt-1">
-          <p className="text-[13px] text-[#8B8678]">
+          <p className="text-[13px] text-map-muted">
             {loading
               ? t("now.loading")
               : error
               ? t("now.loadError")
               : t("now.statusLine", { open: visiblePlaces.length, calm: uncrowdedCount })}
           </p>
-          <div className="flex items-center gap-1.5 text-[12px] text-[#16243C] font-semibold">
+          <div className="flex items-center gap-1.5 text-[12px] text-map-ink font-semibold">
             <span
               className={`w-1.5 h-1.5 rounded-full inline-block ${
                 loading ? "bg-[#D97706] animate-pulse" : "bg-[#16A34A] animate-pulse"
@@ -160,7 +160,7 @@ export default function NowRecommendPanel({ onSelectPOI }: Props) {
 
       {/* 정렬 / 업데이트 시각 */}
       <div className="px-5 pb-2 flex items-center justify-between">
-        <p className="text-[11px] text-[#A8A398]">
+        <p className="text-[11px] text-map-muted">
           {updatedStr ? t("now.updatedAt", { time: updatedStr }) : t("now.source")}
         </p>
         <div className="flex gap-1">
@@ -169,7 +169,7 @@ export default function NowRecommendPanel({ onSelectPOI }: Props) {
               key={s}
               onClick={() => setSortOrder(s)}
               className={`text-[11px] px-2.5 py-1 rounded-full font-semibold transition-colors ${
-                sortOrder === s ? "bg-[#16243C] text-white" : "text-[#8B8678] hover:bg-[#F1EFEA]"
+                sortOrder === s ? "bg-[#16243C] text-white" : "text-map-muted hover:bg-[#F1EFEA]"
               }`}
             >
               {locale === "en" ? SORT_ORDER_EN[s] ?? s : s}
@@ -183,7 +183,7 @@ export default function NowRecommendPanel({ onSelectPOI }: Props) {
         {loading ? (
           <div className="space-y-5">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="rounded-[22px] bg-white p-5 space-y-2.5 animate-pulse shadow-[0_6px_24px_rgba(20,30,50,0.07)]">
+              <div key={i} className="rounded-xl bg-white p-5 space-y-2.5 animate-pulse ">
                 <div className="flex items-center gap-2">
                   <div className="h-3.5 bg-[#F0EDE8] rounded w-1/3" />
                   <div className="h-4 bg-[#F0EDE8] rounded-full w-14" />
@@ -195,8 +195,8 @@ export default function NowRecommendPanel({ onSelectPOI }: Props) {
           </div>
         ) : sortedPlaces.length === 0 ? (
           <div className="py-16 text-center space-y-1">
-            <p className="text-[14px] text-[#7C7870] font-medium">{t("now.empty")}</p>
-            <p className="text-[12px] text-[#A8A398]">{t("now.emptyHint")}</p>
+            <p className="text-[14px] text-map-secondary font-medium">{t("now.empty")}</p>
+            <p className="text-[12px] text-map-muted">{t("now.emptyHint")}</p>
           </div>
         ) : (
           <div className="space-y-5">
@@ -209,7 +209,7 @@ export default function NowRecommendPanel({ onSelectPOI }: Props) {
               return (
                 <div
                   key={place.areaName}
-                  className="group relative rounded-[22px] bg-white overflow-hidden transition-all duration-200 hover:-translate-y-0.5 shadow-[0_6px_24px_rgba(20,30,50,0.07)] hover:shadow-[0_14px_40px_rgba(20,30,50,0.14)]"
+                  className="map-glass-card map-glass-lift group relative rounded-xl border overflow-hidden"
                 >
                   <button
                     onClick={() =>
@@ -227,7 +227,7 @@ export default function NowRecommendPanel({ onSelectPOI }: Props) {
                     className="w-full text-left block px-5 py-4"
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <p className="text-[18px] font-semibold text-[#16243C] leading-snug tracking-[-0.01em] truncate group-hover:text-[#1E2F4D] transition-colors">
+                      <p className="text-[18px] font-semibold text-map-ink leading-snug tracking-[-0.01em] truncate group-hover:text-[#1E2F4D] transition-colors">
                         {localizedPlaceName(place.displayName, locale)}
                       </p>
                       {cStyle && level ? (
@@ -240,22 +240,22 @@ export default function NowRecommendPanel({ onSelectPOI }: Props) {
                         </span>
                       ) : (
                         !loading && (
-                          <span className="shrink-0 text-[12px] font-semibold px-2.5 py-1 rounded-full bg-[#F4F2EC] text-[#A8A398]">
+                          <span className="shrink-0 text-[12px] font-semibold px-2.5 py-1 rounded-full bg-[#F4F2EC] text-map-muted">
                             {t("now.noData")}
                           </span>
                         )
                       )}
                     </div>
-                    <p className="text-[13px] text-[#9A958A] mt-1">
+                    <p className="text-[13px] text-map-muted mt-1">
                       {categoryLabel(place.category, locale)} · {place.place}
                     </p>
-                    <p className="text-[13.5px] text-[#5C5950] mt-2.5 leading-[1.6]">
+                    <p className="text-[13.5px] text-map-secondary mt-2.5 leading-[1.6]">
                       {localizedPlaceDesc(place.displayName, place.description, locale)}
                     </p>
                     {ppltnText && (
                       <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#F4F2EC] px-3 py-1.5">
                         <UsersIcon />
-                        <span className="text-[12px] font-semibold text-[#5C5950]">{ppltnText}</span>
+                        <span className="text-[12px] font-semibold text-map-secondary">{ppltnText}</span>
                       </div>
                     )}
                   </button>
@@ -271,7 +271,7 @@ export default function NowRecommendPanel({ onSelectPOI }: Props) {
         <button
           onClick={() => fetchData(true)}
           disabled={refreshing || loading}
-          className="w-full py-3 rounded-2xl bg-white border border-[#ECE8E0] text-[13px] font-semibold text-[#5C5950] hover:border-[#D6D1C7] transition-colors disabled:opacity-50"
+          className="w-full py-3 rounded-2xl bg-white border border-map-line text-[13px] font-semibold text-map-secondary hover:border-[#D6D1C7] transition-colors disabled:opacity-50"
         >
           {refreshing ? t("common.refreshing") : t("common.refresh")}
         </button>

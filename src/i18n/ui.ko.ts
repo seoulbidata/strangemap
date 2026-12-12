@@ -145,9 +145,8 @@ export const ko = {
   "now.ppltn": "예상인원 약 {n}명",
 
   // ── 관광코스 패널 ─────────────────────────────────────────────────────────
-  "course.forYou": "FOR YOU",
   "course.title": "서울로가 추천하는 관광코스",
-  "course.subtitle": "서울에서의 여행을 즐겨보세요",
+  "course.subtitle": "테마별 코스와 경유지를 지도에서 확인하세요",
   "course.emptyCategory": "이 카테고리의 코스가 없어요.",
   "course.create": "나만의 코스 만들기",
   "course.stat.distance": "예상 거리",

@@ -27,8 +27,8 @@ export default function MobileNavigation({ activeTab, onTabChange }: Props) {
   };
 
   return (
-    <nav className="fixed left-0 right-0 bottom-0 z-40 border-t border-[#FDECC8] bg-white/95 backdrop-blur-md shadow-[0_-8px_24px_rgba(0,0,0,0.06)] md:hidden">
-      <div className="flex items-center justify-around px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+8px)]">
+    <nav className="map-glass-panel fixed left-0 right-0 bottom-0 z-40 border-t border-map-line md:hidden">
+      <div className="flex items-center gap-1 px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+8px)]">
         {TABS.map((tab) => {
           const isActive = activeTab === tab.id;
           const label = t(tab.labelKey);
@@ -36,23 +36,16 @@ export default function MobileNavigation({ activeTab, onTabChange }: Props) {
             <button
               key={tab.id}
               onClick={() => toggle(tab.id)}
-              className={`h-12 min-w-0 flex-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors ${
+              className={`h-12 min-w-0 flex-1 rounded-lg flex flex-col items-center justify-center gap-1 transition-colors focus-visible:outline-2 focus-visible:outline-map-accent ${
                 isActive
-                  ? "bg-[#FE9C00]/10 text-[#D97706]"
-                  : "text-[#6B7280] hover:bg-[#FFF8E7]/50"
+                  ? "bg-map-selected text-map-accent"
+                  : "text-map-secondary hover:bg-map-raised"
               }`}
               title={label}
+              aria-pressed={isActive}
             >
-              <div className={`p-1 rounded-lg transition-transform ${isActive ? "scale-110" : ""}`}>
-                <Image
-                  src={tab.icon}
-                  alt=""
-                  width={22}
-                  height={22}
-                  className={`object-contain ${isActive ? "" : "opacity-75 grayscale-[20%]"}`}
-                />
-              </div>
-              <span className={`text-[9px] font-bold leading-none ${isActive ? "text-[#D97706]" : "text-[#6B7280]"}`}>
+              <Image src={tab.icon} alt="" width={22} height={22} className="shrink-0 object-contain" />
+              <span className="text-[11px] font-semibold leading-none">
                 {label}
               </span>
             </button>

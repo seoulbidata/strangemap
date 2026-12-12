@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import { CULTURE_CATEGORIES, CATEGORY_COLOR, type CultureCategory } from "@/lib/cultureCategories";
+import { CULTURE_CATEGORIES, type CultureCategory } from "@/lib/cultureCategories";
 import { useLocale } from "@/i18n/LocaleContext";
 import { categoryLabel } from "@/i18n/enums";
 
@@ -35,79 +35,38 @@ export default function CultureSpeedDial({ activeCategory, onSelectCategory }: P
     onSelectCategory(activeCategory === cat ? null : cat);
   }
 
-  const activeColor = activeCategory ? CATEGORY_COLOR[activeCategory].active : "#2563EB";
-  const mainBtnStyle = activeCategory
-    ? {
-        backgroundColor: activeColor,
-        borderColor: activeColor,
-        color: "#ffffff",
-      }
-    : isOpen
-    ? {
-        backgroundColor: "#2563EB",
-        borderColor: "#1D4ED8",
-        color: "#ffffff",
-      }
-    : {
-        backgroundColor: "#ffffff",
-        borderColor: "#FDECC8",
-        color: "#6B7280",
-      };
-
   return (
     <div ref={ref} className="relative">
-      {/* 메인 버튼 */}
       <button
         onClick={handleMainClick}
-        style={mainBtnStyle}
-        className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold shadow-md border transition-all whitespace-nowrap"
+        aria-expanded={isOpen}
+        className={`flex min-h-10 items-center gap-2 rounded-lg border border-map-line px-3 text-sm font-semibold shadow-sm whitespace-nowrap transition-colors ${activeCategory || isOpen
+          ? "bg-map-selected text-map-accent"
+          : "map-glass-control text-map-secondary hover:bg-map-raised/70"
+        }`}
       >
-        <Image
-          src="/sidebaricons/culture.png"
-          alt=""
-          width={18}
-          height={18}
-          className="object-contain shrink-0"
-        />
+        <Image src="/sidebaricons/culture.png" alt="" width={18} height={18} className="shrink-0 object-contain" />
         {activeCategory ? categoryLabel(activeCategory, locale) : t("map.cultureToggle")}
-        <span
-          className="text-[10px] ml-0.5 transition-transform duration-200 inline-block"
-          style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}
-        >
-          ▼
-        </span>
+        <span aria-hidden="true" className={`text-[10px] motion-safe:transition-transform ${isOpen ? "rotate-180" : ""}`}>▼</span>
       </button>
 
-      {/* 드롭다운 아이템 — 항상 렌더, stagger 애니메이션으로 아래로 등장 */}
-      <div className="absolute top-full left-0 mt-1.5 flex flex-col gap-1 z-30">
-        {CULTURE_CATEGORIES.map((cat, i) => {
-          const color = CATEGORY_COLOR[cat];
-          const isActive = activeCategory === cat;
-          return (
+      {isOpen && (
+        <div className="absolute top-full left-0 z-30 mt-2 min-w-full map-glass-control rounded-xl border border-map-line p-1 shadow-sm">
+          {CULTURE_CATEGORIES.map((cat) => (
             <button
               key={cat}
               onClick={() => handleChipClick(cat)}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold shadow-md border whitespace-nowrap text-left"
-              style={{
-                background: isActive ? color.active : color.bg,
-                color: isActive ? "#fff" : color.text,
-                borderColor: isActive ? color.active : "transparent",
-                opacity: isOpen ? 1 : 0,
-                transform: isOpen ? "translateY(0)" : "translateY(-8px)",
-                pointerEvents: isOpen ? "auto" : "none",
-                transitionProperty: "opacity, transform",
-                transitionDuration: "220ms",
-                transitionDelay: isOpen ? `${i * 60}ms` : "0ms",
-                transitionTimingFunction: isOpen
-                  ? "cubic-bezier(0.34, 1.56, 0.64, 1)"
-                  : "ease-in",
-              }}
+              aria-pressed={activeCategory === cat}
+              className={`block min-h-9 w-full whitespace-nowrap rounded-lg px-3 text-left text-sm font-medium transition-colors ${activeCategory === cat
+                ? "bg-map-selected text-map-accent"
+                : "text-map-secondary hover:bg-map-raised"
+              }`}
             >
               {categoryLabel(cat, locale)}
             </button>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

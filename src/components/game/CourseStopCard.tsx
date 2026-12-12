@@ -68,7 +68,7 @@ export default function CourseStopCard({
 
   return (
     <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[380px] max-w-[92vw] z-20 animate-fade-up max-md:bottom-[92px] max-md:w-[calc(100vw-40px)] max-md:max-w-[360px]">
-      <div className="bg-white rounded-[24px] overflow-hidden border border-[#ECE8E0] shadow-[0_14px_40px_rgba(22,36,60,0.16)]">
+      <div className="map-glass-panel rounded-2xl overflow-hidden border border-map-line shadow-lg">
         <div className="px-5 pt-5 pb-4">
           {/* 헤더 — 타임라인·지도 마커와 같은 번호 배지로 "몇 번째 장소"를 먼저 읽힌다 */}
           <div className="flex items-start gap-3.5">
@@ -88,7 +88,7 @@ export default function CourseStopCard({
                   {position + 1} / {total}
                 </span>
               </div>
-              <h3 className="text-[17px] font-bold text-[#16243C] leading-[1.25] tracking-[-0.01em] mt-1">
+              <h3 className="text-[17px] font-bold text-map-ink leading-[1.25] tracking-[-0.01em] mt-1">
                 {stop.name}
               </h3>
             </div>
@@ -96,7 +96,7 @@ export default function CourseStopCard({
             <button
               onClick={onClose}
               aria-label={t("common.close")}
-              className="w-8 h-8 rounded-full bg-[#F4F2EC] hover:bg-[#ECE8E0] text-[#8B8678] hover:text-[#16243C] flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/25"
+              className="w-8 h-8 rounded-full bg-map-raised hover:bg-[#ECE8E0] text-map-muted hover:text-map-ink flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/25"
             >
               <IconClose />
             </button>
@@ -114,18 +114,18 @@ export default function CourseStopCard({
               </span>
             ) : (
               <span
-                className="text-[11px] font-semibold px-2.5 py-1 rounded-full text-[#16243C] bg-white border border-[#E4E0D8]"
+                className="text-[11px] font-semibold px-2 py-1 rounded-md text-map-ink bg-white border border-[#E4E0D8]"
               >
                 {categoryLabel(catMeta.label, locale)}
               </span>
             )}
             {timeRange && (
-              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F4F2EC] text-[#5C5950] inline-flex items-center gap-1 tabular-nums">
+              <span className="text-[11px] font-semibold px-2 py-1 rounded-md bg-map-raised text-map-secondary inline-flex items-center gap-1 tabular-nums">
                 <IconClock />
                 {timeRange}
               </span>
             )}
-            <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#F7F5F0] text-[#8B8678]">
+            <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#F7F5F0] text-map-muted">
               {t("stopCard.dwell", { d: stop.duration })}
             </span>
           </div>
@@ -149,7 +149,7 @@ export default function CourseStopCard({
                       >
                         {kindLabel[mealPlace.kind] ?? mealPlace.kind}
                       </span>
-                      <span className="text-[13.5px] font-semibold text-[#16243C] truncate">
+                      <span className="text-[13.5px] font-semibold text-map-ink truncate">
                         {mealPlace.title}
                       </span>
                       {mealPlace.distKm != null && (
@@ -178,9 +178,9 @@ export default function CourseStopCard({
                   {restaurants.map((r, i) => (
                     <li
                       key={i}
-                      className="flex items-baseline justify-between gap-2 rounded-xl bg-[#FBFAF7] px-3 py-2"
+                      className="flex items-baseline justify-between gap-2 rounded-xl bg-map-paper px-3 py-2"
                     >
-                      <span className="text-[13px] text-[#5C5950] truncate">{r.title}</span>
+                      <span className="text-[13px] text-map-secondary truncate">{r.title}</span>
                       {r.distKm != null && (
                         <span className="text-[11px] text-[#A8A398] shrink-0 tabular-nums">{r.distKm}km</span>
                       )}
@@ -202,10 +202,10 @@ export default function CourseStopCard({
                       <li key={poi.id}>
                         <button
                           onClick={() => onSelectEvent(poi)}
-                          className="w-full text-left rounded-xl border border-[#ECE8E0] bg-[#FBFAF7] px-3 py-2.5 transition-colors hover:border-[#D6D1C7] hover:bg-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/25"
+                          className="w-full text-left rounded-xl border border-map-line bg-map-paper px-3 py-2.5 transition-colors hover:border-[#D6D1C7] hover:bg-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/25"
                         >
                           <div className="flex items-baseline justify-between gap-2">
-                            <span className="text-[13px] font-semibold text-[#16243C] truncate">{poi.name}</span>
+                            <span className="text-[13px] font-semibold text-map-ink truncate">{poi.name}</span>
                             <span className="text-[11px] text-[#A8A398] shrink-0 tabular-nums">
                               {distKm.toFixed(1)}km
                             </span>
@@ -223,25 +223,25 @@ export default function CourseStopCard({
 
             {/* 주변 맛집 데이터가 없으면 장소 소개로 폴백 (테마코스 등) */}
             {!meal && !hasNearby && stop.description && (
-              <p className="text-[13px] text-[#5C5950] leading-[1.65]">{stop.description}</p>
+              <p className="text-[13px] text-map-secondary leading-[1.65]">{stop.description}</p>
             )}
           </div>
         </div>
 
         {/* 하단 액션 — 코스 이동(지금 보는 일차 안에서) + 코스 종료 */}
-        <div className="px-5 pt-3.5 pb-4 bg-[#FBFAF7] border-t border-[#F0EDE6]">
+        <div className="px-5 pt-3.5 pb-4 bg-white/40 border-t border-[#F0EDE6]">
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={onPrev}
               disabled={position === 0}
-              className="h-11 rounded-2xl text-[13px] font-semibold transition-colors disabled:opacity-35 disabled:cursor-not-allowed bg-[#F4F2EC] text-[#5C5950] hover:bg-[#ECE8E0] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/25"
+              className="h-11 rounded-lg text-[13px] font-semibold transition-colors disabled:opacity-35 disabled:cursor-not-allowed bg-map-raised text-map-secondary hover:bg-[#ECE8E0] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/25"
             >
               {t("stopCard.prev")}
             </button>
             <button
               onClick={onNext}
               disabled={position === total - 1}
-              className="h-11 rounded-2xl text-[13px] font-bold text-white transition-all hover:opacity-95 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/25"
+              className="h-11 rounded-lg text-[13px] font-bold text-white transition-colors hover:opacity-95 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/25"
               style={{ background: accent, boxShadow: `0 5px 16px ${accent}33` }}
             >
               {t("stopCard.next")}
@@ -251,7 +251,7 @@ export default function CourseStopCard({
           {/* 코스 종료 — 사이드바를 다 닫고 지도에 코스만 남은 상태에서 여기서 빠져나간다 */}
           <button
             onClick={onEndCourse}
-            className="mt-2 w-full h-11 rounded-2xl text-[13px] font-semibold text-[#8B8678] bg-white border border-[#E7E3DA] hover:text-[#B91C1C] hover:border-[#F3C9C9] hover:bg-[#FEF7F7] transition-colors flex items-center justify-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/25"
+            className="mt-2 w-full h-11 rounded-lg text-[13px] font-semibold text-map-muted bg-white border border-[#E7E3DA] hover:text-[#B91C1C] hover:border-[#F3C9C9] hover:bg-[#FEF7F7] transition-colors flex items-center justify-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/25"
           >
             <IconStop />
             {t("stopCard.end")}
@@ -293,7 +293,7 @@ function StopBadge({ number, accent, meal }: { number: number; accent: string; m
 
 function SectionLabel({ children, count }: { children: React.ReactNode; count?: number }) {
   return (
-    <div className="flex items-center gap-1.5 text-[12px] font-bold tracking-[0.04em] text-[#16243C]">
+    <div className="flex items-center gap-1.5 text-[12px] font-bold tracking-[0.04em] text-map-ink">
       {children}
       {count != null && <span className="text-[#B5B0A6] font-semibold tabular-nums">{count}</span>}
     </div>

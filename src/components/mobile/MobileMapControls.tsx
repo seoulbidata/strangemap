@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { MobileTabId } from "@/components/mobile/MobileNavigation";
-import { CULTURE_CATEGORIES, CATEGORY_COLOR, type CultureCategory } from "@/lib/cultureCategories";
+import { CULTURE_CATEGORIES, type CultureCategory } from "@/lib/cultureCategories";
 import LanguageToggle from "@/components/LanguageToggle";
 import { useLocale } from "@/i18n/LocaleContext";
 import { categoryLabel } from "@/i18n/enums";
@@ -48,31 +48,9 @@ export default function MobileMapControls({
     onSelectCultureCategory(activeCultureCategory === cat ? null : cat);
   };
 
-  // Main button dynamic styles based on selected category color
-  const activeColor = activeCultureCategory ? CATEGORY_COLOR[activeCultureCategory].active : "#7C3AED";
-  const mainBtnStyle = activeCultureCategory
-    ? {
-        backgroundColor: activeColor,
-        borderColor: activeColor,
-        color: "#ffffff",
-      }
-    : isCultureOpen
-    ? {
-        backgroundColor: "#7C3AED",
-        borderColor: "#6D28D9",
-        color: "#ffffff",
-      }
-    : {
-        backgroundColor: "rgba(255, 255, 255, 0.95)",
-        borderColor: "#FDECC8",
-        color: "#4B5563",
-      };
-
-  const spanBg = activeCultureCategory || isCultureOpen ? "#ffffff" : "#7C3AED";
-
   return (
     <>
-      {/* 1. 상단 컨트롤 패널 (검색 바 + 필터 알약 버튼들) */}
+      {/* 1. 상단 컨트롤 패널 (검색 바 + 필터) */}
       <div className="pointer-events-none fixed inset-x-0 top-3 z-30 px-4 md:hidden flex flex-col gap-2">
         
         {/* 검색창 및 길찾기 버튼 그룹 */}
@@ -80,13 +58,13 @@ export default function MobileMapControls({
           {/* 검색창 */}
           <button
             onClick={() => onOpenTab("search")}
-            className="pointer-events-auto flex-1 h-14 rounded-full bg-white/95 border border-[#FDECC8] shadow-[0_4px_20px_rgba(0,0,0,0.08)] px-4 flex items-center gap-3 active:scale-[0.98] transition-transform backdrop-blur-md"
+            className="pointer-events-auto flex-1 min-w-0 h-12 rounded-xl map-glass-control border border-map-line shadow-sm px-3 flex items-center gap-2 text-map-secondary transition-colors hover:bg-map-raised"
           >
-            <Image src="/icons/logo.png" alt="Seoulro" width={28} height={28} className="rounded-lg shrink-0" priority />
-            <span className="min-w-0 flex-1 text-left text-base font-semibold text-[#6B7280]">
+            <Image src="/icons/logo.png" alt="Seoulro" width={28} height={28} className="rounded-md shrink-0" priority />
+            <span className="min-w-0 flex-1 truncate text-left text-sm font-medium">
               {t("mobile.searchBar")}
             </span>
-            <svg className="w-5 h-5 text-[#FE9C00] shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+            <svg aria-hidden="true" className="w-5 h-5 text-[#FE9C00] shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </button>
@@ -94,57 +72,47 @@ export default function MobileMapControls({
           {/* 길찾기 버튼 */}
           <button
             onClick={() => onOpenTab("route")}
-            className="pointer-events-auto w-14 h-14 shrink-0 rounded-full bg-white/95 border border-[#FDECC8] shadow-[0_4px_20px_rgba(0,0,0,0.08)] flex items-center justify-center active:scale-[0.98] transition-transform backdrop-blur-md"
+            className="pointer-events-auto size-12 shrink-0 rounded-xl map-glass-control border border-map-line shadow-sm grid place-items-center text-map-secondary transition-colors hover:bg-map-raised"
             title={t("sidebar.tab.route")}
             aria-label={t("mobile.routeOpen")}
           >
-            <Image
-              src="/sidebaricons/route.png"
-              alt={t("sidebar.tab.route")}
-              width={24}
-              height={24}
-              className="object-contain"
-            />
+            <Image src="/sidebaricons/route.png" alt="" width={24} height={24} className="object-contain" />
           </button>
 
           {/* 언어 전환 (모바일 컴팩트) */}
           <LanguageToggle size="sm" />
         </div>
 
-        {/* 필터 알약 버튼 (네이버 레퍼런스 스타일) */}
+        {/* 지도 레이어 필터 */}
         <div className="pointer-events-auto flex flex-col gap-2">
           <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-            {/* 문화행사 메인 알약 */}
+            {/* 문화행사 필터 */}
             <button
               onClick={handleMainCultureClick}
-              style={mainBtnStyle}
-              className="shrink-0 h-9 rounded-full px-4 text-xs font-bold border shadow-md transition-all flex items-center gap-1.5"
+              aria-expanded={isCultureOpen}
+              className={`shrink-0 h-9 rounded-lg px-3 text-[13px] font-semibold border shadow-sm transition-colors flex items-center gap-2 ${isCultureOpen
+                ? "bg-map-selected border-map-line text-map-accent"
+                : "map-glass-control border-map-line text-map-secondary"
+              }`}
             >
-              <span
-                className="w-1.5 h-1.5 rounded-full inline-block shrink-0"
-                style={{ background: spanBg }}
-              />
+              <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[#7C3AED]" />
               {activeCultureCategory
                 ? t("mobile.culturePrefix", { cat: categoryLabel(activeCultureCategory, locale) })
                 : t("sidebar.tab.culture")}
-              <span className={`text-[8px] transition-transform duration-200 ${isCultureOpen ? "rotate-180" : ""}`}>
-                ▼
-              </span>
+              <span aria-hidden="true" className={`text-[8px] motion-safe:transition-transform ${isCultureOpen ? "rotate-180" : ""}`}>▼</span>
             </button>
 
-            {/* 서울명소 메인 알약 */}
+            {/* 서울명소 필터 */}
             <button
               onClick={onToggleSpots}
-              className={`shrink-0 h-9 rounded-full px-4 text-xs font-bold border shadow-md transition-all flex items-center gap-1.5 ${
+              aria-pressed={showSpots}
+              className={`shrink-0 h-9 rounded-lg px-3 text-[13px] font-semibold border shadow-sm transition-colors flex items-center gap-2 ${
                 showSpots
-                  ? "bg-[#FE9C00] border-[#D97706] text-white"
-                  : "bg-white/95 border-[#FDECC8] text-[#4B5563]"
+                  ? "bg-map-selected border-map-line text-map-accent"
+                  : "map-glass-control border-map-line text-map-secondary"
               }`}
             >
-              <span
-                className="w-1.5 h-1.5 rounded-full inline-block shrink-0"
-                style={{ background: showSpots ? "#fff" : "#FE9C00" }}
-              />
+              <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[#FE9C00]" />
               {t("sidebar.tab.spot")}
             </button>
           </div>
@@ -153,18 +121,16 @@ export default function MobileMapControls({
           {isCultureOpen && (
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar animate-fade-down">
               {CULTURE_CATEGORIES.map((cat) => {
-                const color = CATEGORY_COLOR[cat];
                 const isActive = activeCultureCategory === cat;
                 return (
                   <button
                     key={cat}
                     onClick={() => handleCategoryClick(cat)}
-                    className="shrink-0 h-8 rounded-full px-3 text-[11px] font-bold border shadow-sm transition-all"
-                    style={{
-                      background: isActive ? color.active : "rgba(255,255,255,0.95)",
-                      color: isActive ? "#fff" : color.text,
-                      borderColor: isActive ? color.active : "#FDECC8",
-                    }}
+                    aria-pressed={isActive}
+                    className={`shrink-0 h-9 rounded-lg px-3 text-xs font-semibold border border-map-line transition-colors ${isActive
+                      ? "bg-map-selected text-map-accent"
+                      : "map-glass-control text-map-secondary hover:bg-map-raised/70"
+                    }`}
                   >
                     {categoryLabel(cat, locale)}
                   </button>
@@ -181,21 +147,15 @@ export default function MobileMapControls({
         <button
           onClick={onRequestLocation}
           disabled={isLocationRequesting}
-          className={`pointer-events-auto w-12 h-12 rounded-full border shadow-lg flex items-center justify-center active:scale-95 transition-all disabled:opacity-75 ${
-            isLocationGranted
-              ? "bg-[#DC2626] border-[#B91C1C] text-white"
-              : "bg-white/95 border-[#FDECC8] text-[#4B5563]"
-          } ${isLocationRequesting ? "animate-pulse bg-red-100 border-[#DC2626] text-[#DC2626]" : ""}`}
+          aria-busy={isLocationRequesting}
+          className={`pointer-events-auto size-12 rounded-xl border border-map-line shadow-sm grid place-items-center transition-colors disabled:opacity-60 ${isLocationGranted
+            ? "bg-map-selected text-map-accent"
+            : "map-glass-control text-map-secondary hover:bg-map-raised/70"
+          }`}
           title={t("mobile.myLocation")}
           aria-label={t("mobile.myLocation")}
         >
-          <Image
-            src="/sidebaricons/mylocation.png"
-            alt={t("mobile.myLocation")}
-            width={24}
-            height={24}
-            className={`object-contain ${isLocationRequesting ? "animate-spin" : ""}`}
-          />
+          <Image src="/sidebaricons/mylocation.png" alt="" width={24} height={24} className="object-contain" />
         </button>
       </div>
     </>

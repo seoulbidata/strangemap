@@ -9,7 +9,6 @@
  *  · ESC 닫기 · 바깥 클릭 닫기 · 우상단 X — 앱 시트엔 없고 웹에만 있는 해제 수단
  *  · 포커스 이동/복원 + Tab 포커스 트랩, 열려 있는 동안 배경 스크롤 잠금
  *  · hover/focus-visible 등 포인터·키보드 전용 상태
- * 색은 앱 브랜드 그대로 — 네이비 #16243C 패널, 오렌지 #FE9C00 CTA(사이드바 활성 탭과 같은 값).
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -94,7 +93,7 @@ export default function WelcomeModal() {
 
   return (
     <div
-      className="wm-backdrop fixed inset-0 z-[9999] flex items-center justify-center bg-[#0E1420]/60 backdrop-blur-[3px] p-4 sm:p-6 overflow-y-auto"
+      className="wm-backdrop fixed inset-0 z-[9999] flex items-center justify-center bg-map-ink/55 p-4 sm:p-6 overflow-y-auto"
       // 바깥 클릭으로 닫기 — mousedown 기준이라 다이얼로그 안에서 시작한 드래그로는 닫히지 않는다
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) dismiss();
@@ -107,10 +106,10 @@ export default function WelcomeModal() {
         aria-labelledby="welcome-title"
         aria-describedby="welcome-intro"
         tabIndex={-1}
-        className="wm-dialog focus:outline-none relative w-full max-w-[900px] my-auto rounded-[26px] bg-white shadow-[0_32px_90px_rgba(10,16,28,0.34)] ring-1 ring-black/5 overflow-hidden grid md:grid-cols-[318px_1fr]"
+        className="wm-dialog focus:outline-none relative w-full max-w-[900px] my-auto map-glass-panel rounded-2xl shadow-xl overflow-hidden grid md:grid-cols-[318px_1fr]"
       >
         {/* ── 왼쪽 · 브랜드 패널 (모바일에선 위쪽 밴드) ───────────────────── */}
-        <aside className="relative overflow-hidden bg-[linear-gradient(165deg,#1E3055_0%,#16243C_52%,#101A2C_100%)] px-7 py-8 md:py-9 text-white">
+        <aside className="relative overflow-hidden bg-map-ink px-6 py-6 md:py-8 text-white">
           <RouteMotif />
 
           <div className="relative">
@@ -122,61 +121,59 @@ export default function WelcomeModal() {
               width={48}
               height={48}
               priority
-              className="rounded-2xl ring-1 ring-white/15 shadow-[0_6px_18px_rgba(0,0,0,0.28)]"
+              className="rounded-xl"
             />
             <h1
               id="welcome-title"
-              className="font-display mt-4 text-[26px] font-extrabold tracking-tight leading-tight"
+              className="mt-4 text-2xl font-bold leading-tight"
             >
               {t("welcome.appName")}
             </h1>
-            <p className="mt-1 text-[13px] font-semibold text-[#FDBA55]">{t("welcome.tagline")}</p>
+            <p className="mt-1 text-sm font-semibold text-white">{t("welcome.tagline")}</p>
 
             <div className="mt-5 h-px w-10 bg-white/20" aria-hidden />
 
-            <p id="welcome-intro" className="mt-5 text-[12.5px] leading-[1.85] text-white/70">
+            <p id="welcome-intro" className="mt-5 text-sm leading-relaxed text-white/80 [word-break:keep-all]">
               {t("welcome.intro")}
             </p>
           </div>
         </aside>
 
         {/* ── 오른쪽 · 기능 그리드 + 액션 ─────────────────────────────────── */}
-        <section className="relative px-7 py-8 md:py-9 md:pl-9">
+        <section className="relative px-6 py-6 md:py-8">
           <button
             type="button"
             onClick={dismiss}
             aria-label={t("welcome.close")}
-            className="absolute top-4 right-4 w-9 h-9 rounded-full text-[#A8A398] flex items-center justify-center cursor-pointer transition-colors duration-150 hover:bg-[#F4F2EC] hover:text-[#16243C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/35"
+            className="absolute top-4 right-4 size-10 rounded-lg text-map-muted flex items-center justify-center cursor-pointer transition-colors duration-150 hover:bg-[#F4F2EC] hover:text-[#16243C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16243C]/35"
           >
             <IconClose />
           </button>
 
-          <h2 className="text-[11px] font-bold tracking-[0.07em] text-[#2563EB] uppercase">
+          <h2 className="text-base font-bold text-map-ink">
             {t("welcome.featuresLabel")}
           </h2>
 
-          <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {features.map((f) => (
               <li
                 key={f.title}
-                className="rounded-2xl border border-[#F0EDE6] bg-[#FBFAF7] px-4 py-3.5 transition-colors duration-200 hover:border-[#E3DED4] hover:bg-white"
+                className="map-glass-card rounded-xl border border-map-line p-4"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-[0_1px_4px_rgba(0,0,0,0.07)] overflow-hidden">
-                  <Image src={f.icon} alt="" width={24} height={24} className="object-contain" />
-                </span>
-                <p className="mt-2.5 text-[13.5px] font-extrabold text-[#16243C] leading-snug">{f.title}</p>
-                <p className="mt-1 text-[11.5px] text-[#8B8678] leading-relaxed">{f.desc}</p>
+                <Image src={f.icon} alt="" width={24} height={24} className="object-contain" />
+                <p className="mt-2 text-sm font-bold text-map-ink leading-snug">{f.title}</p>
+                <p className="mt-1 text-[13px] text-map-secondary leading-relaxed [word-break:keep-all]">{f.desc}</p>
               </li>
             ))}
           </ul>
 
           {/* 액션 — 다이얼로그의 유일한 solid. 웹 관례대로 오른쪽 아래 정렬 */}
           <div className="mt-6 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
-            <p className="hidden sm:block text-[11.5px] text-[#B5B0A6]">{t("welcome.escHint")}</p>
+            <p className="hidden sm:block text-xs text-map-muted">{t("welcome.escHint")}</p>
             <button
               type="button"
               onClick={dismiss}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-[#FE9C00] text-white text-[14px] font-bold cursor-pointer shadow-[0_8px_22px_rgba(254,156,0,0.32)] transition-colors duration-200 hover:bg-[#E58900] active:bg-[#D97706] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FE9C00]/50 focus-visible:ring-offset-2"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-map-ink text-white text-sm font-semibold cursor-pointer transition-colors hover:bg-map-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FE9C00]/50 focus-visible:ring-offset-2"
             >
               {t("welcome.start")}
               <IconArrowRight />
@@ -187,9 +184,9 @@ export default function WelcomeModal() {
 
       <style jsx global>{`
         @keyframes wmFade { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes wmPop { from { opacity: 0; transform: translateY(12px) scale(0.985); } to { opacity: 1; transform: none; } }
+        @keyframes wmPop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
         .wm-backdrop { animation: wmFade 0.22s ease both; }
-        .wm-dialog { animation: wmPop 0.32s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+        .wm-dialog { animation: wmPop 0.2s ease-out both; }
         @media (prefers-reduced-motion: reduce) {
           .wm-backdrop, .wm-dialog { animation: none !important; }
         }

@@ -688,7 +688,7 @@ function decorateAlternatives(routes: TransitRoute[], preference: RoutePreferenc
 function renderAlternativeLabel(label: string | undefined, locale: Locale) {
   if (!label) return null;
   // label 값 자체는 한글 고정(=== 비교용) — 표시만 locale에 따라 변환
-  let bgClass = "bg-[#F4F2EC] text-[#5C5950]";
+  let bgClass = "bg-[#F4F2EC] text-map-secondary";
   if (label === "서울로의 추천경로 안내") {
     bgClass = "bg-[#16243C] text-white";
   } else if (label === "가장 빠른길 안내") {
@@ -1002,9 +1002,9 @@ export default function SearchRoadPanel({
   return (
     <FeedShell>
       {/* 헤더 */}
-      <div className="px-6 pt-7 pb-5 md:block hidden">
-        <h2 className="text-[22px] font-bold text-[#16243C] leading-tight tracking-[-0.01em]">{t("route.title")}</h2>
-        <p className="text-[13px] text-[#8B8678] mt-1">{t("route.subtitle")}</p>
+      <div className="px-5 pt-6 pb-4 md:block hidden">
+        <h2 className="text-[22px] font-bold text-map-ink leading-tight text-balance">{t("route.title")}</h2>
+        <p className="text-[13px] text-map-muted mt-1">{t("route.subtitle")}</p>
       </div>
 
       <div className="flex-1 overflow-y-auto no-scrollbar px-5 md:pt-0 pt-5 pb-4 space-y-4">
@@ -1047,7 +1047,7 @@ export default function SearchRoadPanel({
 
         {/* 검색 옵션 */}
         <div>
-          <div className="text-[12px] font-semibold text-[#8B8678] mb-2">{t("route.options")}</div>
+          <div className="text-[12px] font-semibold text-map-muted mb-2">{t("route.options")}</div>
           <div className="flex gap-2">
             {routeOptions.map((opt) => {
               const active = routePreference === opt.value;
@@ -1055,10 +1055,11 @@ export default function SearchRoadPanel({
                 <button
                   key={opt.value}
                   onClick={() => setRoutePreference(opt.value)}
-                  className={`flex-1 px-3 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap transition-all ${
+                  aria-pressed={active}
+                  className={`flex-1 px-3 py-2 rounded-lg border text-[13px] font-semibold whitespace-nowrap transition-colors ${
                     active
-                      ? "bg-[#16243C] text-white shadow-[0_3px_10px_rgba(22,36,60,0.18)]"
-                      : "bg-white text-[#5C5950] border border-[#ECE8E0] hover:border-[#D6D1C7]"
+                      ? "bg-map-selected text-map-accent border-map-line"
+                      : "bg-white text-map-secondary border-map-line hover:bg-map-raised"
                   }`}
                 >
                   {opt.label}
@@ -1072,35 +1073,33 @@ export default function SearchRoadPanel({
         <button
           onClick={searchRoute}
           disabled={loading || (!origin && !originQuery.trim()) || (!dest && !destQuery.trim())}
-          className="w-full py-3 rounded-2xl text-[14px] font-bold bg-[#16243C] text-white disabled:opacity-40 hover:bg-[#1E2F4D] transition-colors shadow-[0_3px_10px_rgba(22,36,60,0.18)]"
+          className="w-full py-3 rounded-lg text-sm font-semibold bg-map-ink text-white disabled:opacity-40 hover:bg-map-secondary transition-colors"
         >
           {loading ? t("route.running") : t("route.run")}
         </button>
 
         {/* 상태 메시지 */}
         {status && (
-          <div className="text-[12px] text-[#A8A398] text-center">{status}</div>
+          <div className="text-[12px] text-map-muted text-center">{status}</div>
         )}
 
         {/* 결과: 선택 경로 */}
         {alternatives.length > 0 && (
           <div className="space-y-2.5">
-            <div className="text-[12px] text-[#8B8678] font-semibold">{t("route.results")}</div>
+            <div className="text-[12px] text-map-muted font-semibold">{t("route.results")}</div>
             {alternatives.map((alt, idx) => (
               <button
                 key={idx}
                 onClick={() => selectAlt(idx)}
-                className={`w-full text-left rounded-[22px] p-4 transition-all duration-200 ${
-                  idx === selectedIdx
-                    ? "bg-white shadow-[0_14px_40px_rgba(20,30,50,0.14)] ring-1 ring-[#16243C]"
-                    : "bg-white shadow-[0_6px_24px_rgba(20,30,50,0.07)] hover:-translate-y-0.5 hover:shadow-[0_14px_40px_rgba(20,30,50,0.14)]"
-                }`}
+                aria-pressed={idx === selectedIdx}
+                data-active={idx === selectedIdx}
+                className="map-glass-card map-glass-lift w-full text-left rounded-xl border p-4"
               >
                 <div className="flex items-center justify-between gap-2">
                   {renderAlternativeLabel(alt.alternativeLabel, locale)}
-                  <span className="text-[13px] font-semibold text-[#16243C]">{t("route.minutes", { n: alt.time })}</span>
+                  <span className="text-[13px] font-semibold text-map-ink">{t("route.minutes", { n: alt.time })}</span>
                 </div>
-                <div className="text-[12px] text-[#9A958A] mt-1.5">
+                <div className="text-[12px] text-map-muted mt-1.5">
                   {t("route.summary", {
                     modes: locale === "en" ? TRANSIT_MODE_EN[summarizeModes(alt)] ?? summarizeModes(alt) : summarizeModes(alt),
                     n: countRouteTransfers(alt),
@@ -1118,7 +1117,7 @@ export default function SearchRoadPanel({
         {/* 선택된 경로 단계 */}
         {currentRoute && (
           <div className="space-y-2">
-            <div className="text-[12px] text-[#8B8678] font-semibold">{t("route.steps")}</div>
+            <div className="text-[12px] text-map-muted font-semibold">{t("route.steps")}</div>
             {origin && (
               <StepItem icon="출발" label={origin.label} detail="" color="#16A34A" />
             )}
@@ -1183,7 +1182,7 @@ export default function SearchRoadPanel({
                   {isLastTransit && (
                     <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F2EC] animate-fade-in">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#5C5950]" />
-                      <span className="text-[11px] font-semibold text-[#5C5950]">
+                      <span className="text-[11px] font-semibold text-map-secondary">
                         {t("route.alightStation", { station: lastStation || "" })}
                       </span>
                       <span className="ml-auto text-[9px] text-white bg-[#5C5950] px-1.5 py-0.5 rounded-full font-semibold">{t("route.badge.alight")}</span>
@@ -1240,13 +1239,13 @@ function PlaceInput({
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && onSearch()}
           placeholder={placeholder}
-          className="flex-1 text-[14px] bg-white border border-[#ECE8E0] rounded-2xl px-3.5 py-2.5 text-[#16243C] placeholder:text-[#B8B3A8] focus:outline-none transition-colors"
+          className="flex-1 text-[14px] bg-white border border-map-line rounded-2xl px-3.5 py-2.5 text-map-ink placeholder:text-[#B8B3A8] focus:outline-none transition-colors"
           onFocus={(e) => (e.currentTarget.style.borderColor = color)}
           onBlur={(e) => (e.currentTarget.style.borderColor = "#ECE8E0")}
         />
         <button
           onClick={onSearch}
-          className="px-4 py-2.5 rounded-2xl text-[13px] font-semibold bg-white border border-[#ECE8E0] text-[#5C5950] hover:border-[#D6D1C7] transition-colors shrink-0"
+          className="px-4 py-2.5 rounded-2xl text-[13px] font-semibold bg-white border border-map-line text-map-secondary hover:border-[#D6D1C7] transition-colors shrink-0"
         >
           {searchLabel}
         </button>
@@ -1258,19 +1257,19 @@ function PlaceInput({
         >
           <span className="w-2 h-2 rounded-full shrink-0" style={{ background: color }} />
           <span className="text-[13px] font-semibold truncate flex-1" style={{ color }}>{selected.label}</span>
-          <button onClick={onClear} className="text-[13px] text-[#A8A398] hover:text-[#DC2626] shrink-0">✕</button>
+          <button onClick={onClear} className="text-[13px] text-map-muted hover:text-[#DC2626] shrink-0">✕</button>
         </div>
       )}
       {candidates.length > 0 && (
-        <div className="mt-2 space-y-1 rounded-2xl bg-white p-1.5 shadow-[0_6px_24px_rgba(20,30,50,0.07)]">
+        <div className="mt-2 space-y-1 rounded-2xl bg-white p-1.5 ">
           {candidates.map((c, idx) => (
             <button
               key={idx}
               onClick={() => onSelect(c)}
               className="w-full text-left px-3 py-2 rounded-xl hover:bg-[#F4F2EC] transition-colors"
             >
-              <span className="text-[14px] font-semibold text-[#16243C]">{c.placeName || c.label}</span>
-              {c.address && <span className="text-[12px] text-[#9A958A] ml-1.5">{c.address}</span>}
+              <span className="text-[14px] font-semibold text-map-ink">{c.placeName || c.label}</span>
+              {c.address && <span className="text-[12px] text-map-muted ml-1.5">{c.address}</span>}
             </button>
           ))}
         </div>
@@ -1303,20 +1302,20 @@ function StepItem({ icon, label, detail, color, congestion, arrivals, realtimeIn
         {stepIconLabel(icon, locale)}
       </span>
       <div className="flex-1 min-w-0">
-        <div className="text-[13px] font-semibold text-[#16243C] truncate">{label}</div>
-        {detail && <div className="text-[12px] text-[#9A958A] mt-0.5">{detail}</div>}
+        <div className="text-[13px] font-semibold text-map-ink truncate">{label}</div>
+        {detail && <div className="text-[12px] text-map-muted mt-0.5">{detail}</div>}
         {realtimeInfo?.arrivalMsg && (
           <div className="mt-1.5 space-y-1">
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white shrink-0" style={{ background: color }}>{t("route.current")}</span>
-              <span className="text-[12px] font-semibold text-[#16243C] truncate">
+              <span className="text-[12px] font-semibold text-map-ink truncate">
                 {currentRemaining !== undefined ? formatCountdown(currentRemaining, t) : realtimeInfo.arrivalMsg}
               </span>
             </div>
             {realtimeInfo.nextArrivalMsg && (
               <div className="flex items-center gap-1.5">
                 <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white shrink-0 opacity-60" style={{ background: color }}>{t("route.next")}</span>
-                <span className="text-[12px] text-[#9A958A] truncate">
+                <span className="text-[12px] text-map-muted truncate">
                   {nextRemaining !== undefined ? formatCountdown(nextRemaining, t) : realtimeInfo.nextArrivalMsg || t("route.soon")}
                 </span>
               </div>
@@ -1326,10 +1325,10 @@ function StepItem({ icon, label, detail, color, congestion, arrivals, realtimeIn
         {!realtimeInfo?.arrivalMsg && !!arrivals?.length && (
           <div className="mt-1.5 space-y-1">
             {arrivals.map((arrival, idx) => (
-              <div key={idx} className="flex items-center gap-1.5 text-[12px] text-[#16243C]">
+              <div key={idx} className="flex items-center gap-1.5 text-[12px] text-map-ink">
                 <span className="font-bold text-[#FE9C00]">{t("route.arrival")}</span>
                 <span className="truncate">{arrival.primary}</span>
-                {arrival.secondary && <span className="text-[#9A958A] truncate">{arrival.secondary}</span>}
+                {arrival.secondary && <span className="text-map-muted truncate">{arrival.secondary}</span>}
               </div>
             ))}
           </div>
@@ -1346,7 +1345,7 @@ function CongestionBar({ congestion, showPercentage = true }: { congestion: Cong
     <div className="mt-1.5">
       <div className="flex items-center justify-between mb-1">
         <span className="text-[11px] font-bold" style={{ color: congestion.color }}>{congestionLabel(congestion.label, locale)}</span>
-        {showPercentage && <span className="text-[11px] text-[#A8A398]">{congestion.score}%</span>}
+        {showPercentage && <span className="text-[11px] text-map-muted">{congestion.score}%</span>}
       </div>
       <div className="h-1.5 bg-[#F4F2EC] rounded-full overflow-hidden">
         <div

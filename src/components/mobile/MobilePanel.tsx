@@ -5,7 +5,7 @@ import type { POIItem } from "@/app/api/poi/route";
 import type { ThemeCourse } from "@/data/themeCourses";
 import CulturePanel from "@/components/sidebar/CulturePanel";
 import SeoulSpotPanel from "@/components/sidebar/SeoulSpotPanel";
-import NowRecommendPanel from "@/components/sidebar/NowRecommendPanel";
+import NowRecommendPanel, { type NowRecommendPanelProps } from "@/components/sidebar/NowRecommendPanel";
 import SearchPanel from "@/components/sidebar/SearchPanel";
 import SearchRoadPanel, { type RouteDrawPayload, type RouteSearchCache } from "@/components/sidebar/SearchRoadPanel";
 import CourseCollection from "@/components/sidebar/CourseCollection";
@@ -17,6 +17,7 @@ interface Props {
   pois: POIItem[];
   onClose: () => void;
   onSelectPOI: (poi: POIItem) => void;
+  congestionPanel: NowRecommendPanelProps;
   onOpenCourse: (course: ThemeCourse) => void;
   activeCourseId: string | null;
   onRouteFound?: (payload: RouteDrawPayload) => void;
@@ -36,6 +37,7 @@ export default function MobilePanel({
   pois,
   onClose,
   onSelectPOI,
+  congestionPanel,
   onOpenCourse,
   activeCourseId,
   onRouteFound,
@@ -73,7 +75,7 @@ export default function MobilePanel({
       setLastActiveTab(activeTab);
       // 첫 진입은 탭이 이미 열린 채로 마운트된다(사용자가 누른 게 아니다).
       // 그때만 낮게 열어 지도를 덜 가리고, 이후 사용자가 직접 연 탭은 평소대로 medium.
-      setSnap(isInitialOpen.current ? "half" : "medium");
+      setSnap(isInitialOpen.current || activeTab === "now" ? "half" : "medium");
     } else {
       setSnap("closed");
     }
@@ -175,13 +177,14 @@ export default function MobilePanel({
 
   return (
     <div
-      className={`fixed left-0 right-0 bottom-0 z-30 rounded-t-[32px] border-t border-[#FDECC8] bg-white shadow-[0_-10px_30px_rgba(0,0,0,0.12)] md:hidden flex flex-col ${
+      data-open={isPointerEventsActive}
+      className={`mobile-map-sheet map-glass-panel fixed left-0 right-0 bottom-0 z-30 rounded-t-2xl border-t border-map-line shadow-[0_-4px_16px_rgb(32_39_34/0.10)] md:hidden flex flex-col ${
         isPointerEventsActive ? "pointer-events-auto" : "pointer-events-none"
       }`}
       style={{
         height: `${viewportHeight * 0.88}px`,
         transform: `translateY(${currentTranslation}px)`,
-        transition: isDragging ? "none" : "transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)",
+        transition: isDragging ? "none" : "transform 240ms ease-out",
       }}
     >
       {/* 바텀시트 헤더 - 터치 드래그 바인딩 */}
@@ -189,18 +192,18 @@ export default function MobilePanel({
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className="relative pt-2 pb-3 border-b border-[#F5F2EC] flex flex-col items-center shrink-0 bg-white cursor-grab active:cursor-grabbing select-none touch-none rounded-t-[32px]"
+        className="relative pt-2 pb-3 border-b border-map-line flex flex-col items-center shrink-0 cursor-grab active:cursor-grabbing select-none touch-none rounded-t-2xl"
       >
-        <div className="h-1.5 w-12 rounded-full bg-[#E5E1D8] mb-2" />
-        <span className="text-sm font-bold text-[#1B3A6B]">
+        <div className="h-1 w-10 rounded-full bg-map-line mb-2" />
+        <span className="text-base font-bold text-map-ink">
           {getTitle()}
         </span>
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 w-7 h-7 rounded-full bg-[#F5F2EC] hover:bg-[#E5E1D8] text-[#6B7280] flex items-center justify-center text-xs transition-colors"
+          className="absolute right-3 top-2 size-10 rounded-lg hover:bg-map-raised text-map-secondary grid place-items-center transition-colors focus-visible:outline-2 focus-visible:outline-map-accent"
           aria-label={t("common.close")}
         >
-          ✕
+          <span aria-hidden="true">✕</span>
         </button>
       </div>
 
@@ -226,7 +229,7 @@ export default function MobilePanel({
             activeCourseId={activeCourseId}
           />
         )}
-        {displayTab === "now" && <NowRecommendPanel onSelectPOI={onSelectPOI} />}
+        {displayTab === "now" && <NowRecommendPanel {...congestionPanel} />}
       </div>
     </div>
   );

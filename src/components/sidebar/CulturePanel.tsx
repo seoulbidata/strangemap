@@ -57,19 +57,19 @@ export default function CulturePanel({ pois, onSelectPOI }: Props) {
               className={`absolute top-0.5 w-3 h-3 rounded-full bg-white shadow transition-transform ${showFreeOnly ? "left-4" : "left-0.5"}`}
             />
           </div>
-          <span className="text-[12px] text-[#8B8678]">{t("culture.freeOnly")}</span>
+          <span className="text-[12px] text-map-muted">{t("culture.freeOnly")}</span>
         </label>
       </div>
 
       {/* 목록 */}
       <div className="flex-1 overflow-y-auto no-scrollbar px-5 pt-2 pb-4">
         {culturePOIs.length === 0 ? (
-          <p className="text-[13px] text-[#A8A398] text-center mt-16 leading-relaxed">
+          <p className="text-[13px] text-map-muted text-center mt-16 leading-relaxed">
             {t("culture.empty")}
           </p>
         ) : (
           <>
-            <p className="text-[11px] text-[#A8A398] pb-3">{t("culture.count", { n: culturePOIs.length })}</p>
+            <p className="text-[11px] text-map-muted pb-3">{t("culture.count", { n: culturePOIs.length })}</p>
             <div className="space-y-5">
               {culturePOIs.map((poi, i) => {
                 const isFree = poi.fee === "무료" || !poi.fee;
@@ -107,10 +107,10 @@ export default function CulturePanel({ pois, onSelectPOI }: Props) {
                           )}
                         </div>
                       )}
-                      <h3 className="text-[18px] font-semibold leading-snug tracking-[-0.01em] line-clamp-2 text-[#16243C] group-hover:text-[#1E2F4D] transition-colors duration-150">
+                      <h3 className="text-[18px] font-semibold leading-snug tracking-[-0.01em] line-clamp-2 text-map-ink group-hover:text-[#1E2F4D] transition-colors duration-150">
                         {poi.name}
                       </h3>
-                      <div className="mt-2 text-[13px] text-[#9A958A] space-y-0.5">
+                      <div className="mt-2 text-[13px] text-map-muted space-y-0.5">
                         <p className="line-clamp-1">{poi.place}</p>
                         {poi.date && <p className="line-clamp-1">{poi.date}</p>}
                       </div>

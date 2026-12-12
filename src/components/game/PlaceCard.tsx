@@ -30,7 +30,7 @@ export default function PlaceCard({ poi, onClose, onAskAI, onSetDest, isQuestTar
 
   return (
     <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[360px] max-w-[92vw] z-20 animate-fade-up max-md:bottom-[92px] max-md:w-[calc(100vw-40px)] max-md:max-w-[340px]">
-      <div className={`bg-white rounded-2xl overflow-hidden shadow-xl border ${isQuestTarget ? "border-[#2563EB]" : "border-[#E5E1D8]"}`}>
+      <div className={`map-glass-panel rounded-2xl overflow-hidden shadow-lg border ${isQuestTarget ? "border-[#2563EB]" : "border-map-line"}`}>
         {/* 히어로 썸네일 — 4:3 비율로 크게, 분류/퀘스트 배지를 이미지 위로 오버레이 */}
         {poi.thumbnail && (
           <div className="relative aspect-[16/9] overflow-hidden bg-[#F5F2EC]">
@@ -46,7 +46,7 @@ export default function PlaceCard({ poi, onClose, onAskAI, onSetDest, isQuestTar
             {/* 좌상단: 분류 칩 */}
             <div className="absolute top-3 left-3 flex items-center gap-1.5">
               <span
-                className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/85 backdrop-blur-sm"
+                className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-map-ink"
                 style={{ color: isSpot ? "#92400E" : "#1D4ED8" }}
               >
                 {isSpot ? t("placeCard.spot") : t("placeCard.culture")}
@@ -59,7 +59,7 @@ export default function PlaceCard({ poi, onClose, onAskAI, onSetDest, isQuestTar
             </div>
             {/* 우상단: 퀘스트 배지 */}
             {isQuestTarget && (
-              <span className="absolute top-3 right-3 text-[10px] font-display font-bold bg-[#2563EB] text-white px-1.5 py-0.5 rounded">
+              <span className="absolute top-3 right-3 text-[11px] font-bold bg-map-selected text-map-accent px-1.5 py-0.5 rounded">
                 {t("placeCard.quest")}
               </span>
             )}
@@ -86,7 +86,7 @@ export default function PlaceCard({ poi, onClose, onAskAI, onSetDest, isQuestTar
                     {categoryLabel(poi.spotCategory ?? poi.category, locale)}
                   </span>
                   {isQuestTarget && (
-                    <span className="text-[10px] font-display font-bold bg-[#2563EB] text-white px-1.5 py-0.5 rounded">
+                    <span className="text-[11px] font-bold bg-map-selected text-map-accent px-1.5 py-0.5 rounded">
                       {t("placeCard.quest")}
                     </span>
                   )}
@@ -136,13 +136,13 @@ export default function PlaceCard({ poi, onClose, onAskAI, onSetDest, isQuestTar
           <div className="mt-3.5 flex flex-col gap-2">
             <button
               onClick={onAskAI}
-              className="w-full h-[36px] rounded-xl text-sm font-semibold bg-[#FE9C00] text-white hover:bg-[#E08800] transition-colors"
+              className="w-full h-10 rounded-lg text-sm font-semibold bg-map-ink text-white hover:bg-map-secondary transition-colors"
             >
               {t(isSpot ? "placeCard.askAI" : "placeCard.askAICulture")}
             </button>
             <button
               onClick={onSetDest}
-              className="w-full h-[36px] rounded-xl text-sm font-medium bg-[#FFF1F2] border border-[#FECDD3] text-[#DC2626] hover:bg-[#FFE4E6] transition-colors"
+              className="w-full h-10 rounded-lg text-sm font-medium bg-[#FFF1F2] border border-[#FECDD3] text-[#DC2626] hover:bg-[#FFE4E6] transition-colors"
             >
               {t("placeCard.setDest")}
             </button>

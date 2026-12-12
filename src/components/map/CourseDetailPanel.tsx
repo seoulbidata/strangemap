@@ -17,7 +17,7 @@ import {
 import { courseLegs, MEAL_KIND_LABEL, MEAL_KIND_LABEL_EN, type CourseLeg } from "@/lib/courseMeals";
 import { SEOUL_PLACES } from "@/lib/seoulPlaces";
 import { isAIDraft } from "@/lib/aiCourseDraft";
-import { courseHeroBackground } from "@/lib/courseImage";
+import { courseImageSrc } from "@/lib/courseImage";
 import { useLocale, type Locale } from "@/i18n/LocaleContext";
 import { categoryLabel, chipLabel, congestionLabel, difficultyLabel, ADTAG_EN } from "@/i18n/enums";
 import { getCourseText } from "@/i18n/courseText";
@@ -126,69 +126,42 @@ export default function CourseDetailPanel({
     };
   }, [rawCourse, ai]);
 
-  return (
-    <div className="fixed z-30 bg-white flex flex-col inset-0 md:inset-y-0 md:right-0 md:left-auto md:w-[440px] shadow-[-12px_0_40px_rgba(20,30,50,0.12)] animate-slide-in pointer-events-auto">
-      {/* 히어로 (이미지 → 없으면 테마 그라데이션) */}
-      <div
-        className="relative h-56 shrink-0 bg-center bg-cover"
-        style={{ backgroundImage: courseHeroBackground(course, "detail") }}
-      >
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/85 backdrop-blur-sm hover:bg-white text-[#16243C] flex items-center justify-center shadow-sm transition-colors"
-          aria-label={t("common.close")}
-        >
-          ✕
-        </button>
-        {/* 목적 칩이 3개까지 붙으므로 줄바꿈 허용 + 우상단 닫기 버튼 자리를 비워 둔다 */}
-        <div className="absolute top-4 left-5 right-16 flex flex-wrap items-center gap-1.5">
-          {/*
-            AI 코스는 카테고리 뱃지 대신 사용자가 고른 목적 칩을 그대로, 고른 순서로 최대 3개.
-            파스텔 히어로 위에서는 반투명 흰 알약이 묻혀 윤곽을 잃는다 → 불투명 흰색 + 헤어라인.
-          */}
-          {ai && course.purposes?.length ? (
-            course.purposes.slice(0, 3).map((p) => (
-              <span
-                key={p}
-                className="text-[11px] font-semibold px-3 py-1 rounded-full text-[#16243C] bg-white border border-[#E4E0D8]"
-              >
-                {chipLabel(p, locale)}
-              </span>
-            ))
-          ) : (
-            <span
-              className={`text-[11px] font-semibold px-3 py-1 rounded-full text-[#16243C] ${
-                ai ? "bg-white border border-[#E4E0D8]" : "bg-white/85 backdrop-blur-sm"
-              }`}
-            >
-              {categoryLabel(catMeta.label, locale)}
-            </span>
-          )}
-          {ai && (
-            <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#2563EB] text-white flex items-center gap-1">
-              <span className="w-1 h-1 rounded-full bg-white" /> {t("courseDetail.aiGenerated")}
-            </span>
-          )}
-        </div>
+  const photo = ai ? null : courseImageSrc(course);
 
-        {/* 히어로 위 타이틀 — AI 코스 히어로는 파스텔 단색(밝음)이라 글자를 어두운 색으로 뒤집는다 */}
-        <div className="absolute bottom-0 left-0 right-0 px-6 pb-5">
-          <h2
-            className={`text-[27px] font-bold leading-[1.15] tracking-[-0.015em] ${
-              ai ? "text-[#16243C]" : "text-white drop-shadow-sm"
-            }`}
-          >
+  return (
+    <div className="map-course-detail map-glass-panel fixed inset-0 z-50 flex flex-col pointer-events-auto md:z-30 md:inset-y-0 md:right-0 md:left-auto md:w-[440px] md:border-l md:border-map-line">
+      <button
+        onClick={onClose}
+        className="absolute right-4 top-4 z-10 grid size-11 place-items-center map-glass-control rounded-lg border border-map-line text-map-ink transition-colors hover:bg-map-raised focus-visible:outline-2 focus-visible:outline-map-accent"
+        aria-label={t("common.close")}
+      >
+        <span aria-hidden="true">✕</span>
+      </button>
+
+      <div className="flex-1 overflow-y-auto thin-scroll">
+        {photo && (
+          <div
+            className="h-40 bg-map-raised bg-center bg-cover md:h-48"
+            style={{ backgroundImage: `url('${photo}')` }}
+          />
+        )}
+        <header className={`px-6 pt-5 ${photo ? "" : "pr-16"}`}>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-map-muted">
+            <span>{ai && course.purposes?.length
+              ? course.purposes.slice(0, 3).map((purpose) => chipLabel(purpose, locale)).join(" · ")
+              : categoryLabel(catMeta.label, locale)}
+            </span>
+            {ai && <span className="text-map-accent">{t("courseDetail.aiGenerated")}</span>}
+          </div>
+          <h2 className="mt-1 text-2xl font-bold leading-tight text-map-ink text-balance [word-break:keep-all]">
             {course.title}
           </h2>
-          <p className={`text-[14px] mt-1.5 ${ai ? "text-[#5C5950]" : "text-white/85"}`}>{course.subtitle}</p>
-        </div>
-      </div>
+          <p className="mt-2 text-sm leading-relaxed text-map-secondary [word-break:keep-all]">{course.subtitle}</p>
+        </header>
 
-      {/* 본문 */}
-      <div className="flex-1 overflow-y-auto thin-scroll">
         {/* 요약 스탯 */}
-        <div className="px-6 pt-6">
-          <div className="flex items-stretch rounded-2xl bg-[#F7F5F0]">
+        <div className="px-6 pt-4">
+          <div className="flex items-stretch border-y border-map-line">
             <Stat label={t("courseDetail.stat.distance")} value={course.distance} />
             <Divider />
             <Stat label={t("courseDetail.stat.duration")} value={course.totalDuration} />
@@ -197,12 +170,12 @@ export default function CourseDetailPanel({
           </div>
 
           {course.description && (
-            <p className="text-[15px] text-[#5C5950] leading-[1.65] mt-5">{course.description}</p>
+            <p className="mt-4 text-sm leading-relaxed text-map-secondary [word-break:keep-all]">{course.description}</p>
           )}
         </div>
 
         {/* 체크포인트 타임라인 */}
-        <div className="px-6 pt-7 pb-6">
+        <div className="px-6 py-6">
           {/* 멀티데이: 일차 선택 — 한 번에 한 일차만 표시 (지도도 함께 그 일차로) */}
           {isMulti && (
             <div className="mb-5">
@@ -213,10 +186,10 @@ export default function CourseDetailPanel({
                     <button
                       key={d}
                       onClick={() => onSelectDay?.(d)}
-                      className="px-3.5 py-2 rounded-full text-[12.5px] font-bold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1"
+                      className="px-3 py-2 rounded-lg text-[13px] font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1"
                       style={
                         on
-                          ? { background: dayColor(d), color: "#fff", boxShadow: `0 3px 10px ${dayColor(d)}44` }
+                          ? { background: dayColor(d), color: "#fff" }
                           : { background: "#F4F2EC", color: "#8B8678" }
                       }
                     >
@@ -226,22 +199,22 @@ export default function CourseDetailPanel({
                 })}
               </div>
               {rawCourse.dayAreas?.[curDay] && (
-                <p className="mt-2.5 text-[12.5px] text-[#9A958A]">
+                <p className="mt-2.5 text-[12.5px] text-map-muted">
                   <span className="font-semibold" style={{ color: lineColor }}>{curDay}일차</span> · {rawCourse.dayAreas[curDay]}
                 </p>
               )}
               {/* 일차별 설명 — 선택한 일차 탭에 맞춰 그 날의 흐름만 보여준다 */}
               {rawCourse.dayDescriptions?.[curDay] && (
-                <p className="mt-3 text-[14px] text-[#5C5950] leading-[1.65]">
+                <p className="mt-3 text-[14px] text-map-secondary leading-[1.65]">
                   {rawCourse.dayDescriptions[curDay]}
                 </p>
               )}
             </div>
           )}
 
-          <h3 className="text-[13px] font-bold tracking-[0.04em] text-[#16243C] mb-4 flex items-center gap-2">
+          <h3 className="text-sm font-bold text-map-ink mb-4 flex items-center gap-2">
             {t("courseDetail.checkpoints")}{" "}
-            <span className="text-[#B5B0A6] font-semibold">
+            <span className="text-map-muted font-semibold">
               {timedIdxs.filter((i) => !isMealStop(rawCourse.stops[i])).length}
             </span>
             {/* 식사 슬롯은 "장소 수"가 아니라 별도 축이라 따로 센다 */}
@@ -282,10 +255,10 @@ export default function CourseDetailPanel({
           {/* 시간표에 못 앉힌 자유 방문 제안 — 시각이 없으므로 위 타임라인과 분리해 보여준다 */}
           {flexIdxs.length > 0 && (
             <div className="mt-6 pt-5 border-t border-dashed border-[#E7E3DA]">
-              <h3 className="text-[13px] font-bold tracking-[0.04em] text-[#16243C]">
-                {t("courseDetail.flexTitle")} <span className="text-[#B5B0A6] font-semibold">{flexIdxs.length}</span>
+              <h3 className="text-sm font-bold text-map-ink">
+                {t("courseDetail.flexTitle")} <span className="text-map-muted font-semibold">{flexIdxs.length}</span>
               </h3>
-              <p className="mt-1 text-[12px] text-[#9A958A] leading-relaxed">{t("courseDetail.flexHint")}</p>
+              <p className="mt-1 text-[12px] text-map-muted leading-relaxed">{t("courseDetail.flexHint")}</p>
               <div className="mt-3 space-y-2">
                 {flexIdxs.map((i) => {
                   const stop = course.stops[i];
@@ -294,17 +267,17 @@ export default function CourseDetailPanel({
                     <button
                       key={i}
                       onClick={() => onSelectStop(i)}
-                      className="w-full text-left rounded-2xl border border-[#ECE8E0] bg-[#FBFAF7] px-3.5 py-3 transition-colors hover:border-[#D6D1C7] hover:bg-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/30"
+                      className="w-full text-left rounded-xl border border-map-line bg-map-paper px-3 py-3 transition-colors hover:border-[#D6D1C7] hover:bg-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/30"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-[14.5px] font-semibold text-[#16243C] truncate">{stop.name}</p>
-                        <span className="text-[11.5px] text-[#A8A398] shrink-0">{stop.duration}</span>
+                        <p className="text-[14.5px] font-semibold text-map-ink truncate">{stop.name}</p>
+                        <span className="text-[11.5px] text-map-muted shrink-0">{stop.duration}</span>
                       </div>
                       {stop.description && (
-                        <p className="text-[12.5px] text-[#7C7870] mt-1 leading-[1.55] line-clamp-2">{stop.description}</p>
+                        <p className="text-[12.5px] text-map-secondary mt-1 leading-[1.55] line-clamp-2">{stop.description}</p>
                       )}
                       {ai && raw?.reason && (
-                        <p className="text-[12px] mt-1.5 text-[#8B8678] leading-[1.5] line-clamp-2">{raw.reason}</p>
+                        <p className="text-[12px] mt-1.5 text-map-muted leading-[1.5] line-clamp-2">{raw.reason}</p>
                       )}
                     </button>
                   );
@@ -316,10 +289,10 @@ export default function CourseDetailPanel({
       </div>
 
       {/* 하단 액션 */}
-      <div className="shrink-0 px-5 py-4 flex items-center gap-3 bg-white shadow-[0_-8px_24px_rgba(20,30,50,0.06)]">
+      <div className="shrink-0 border-t border-map-line px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] flex items-center gap-3 bg-white/40">
         <button
           onClick={onToggleSave}
-          className={`shrink-0 h-12 px-4 rounded-2xl text-[14px] font-semibold transition-colors flex items-center gap-2 ${saved ? "bg-[#EEF3FF] text-[#2563EB]" : "bg-[#F4F2EC] text-[#5C5950] hover:bg-[#ECE8E0]"
+          className={`shrink-0 h-12 px-4 rounded-lg text-[14px] font-semibold transition-colors flex items-center gap-2 ${saved ? "bg-map-selected text-map-accent" : "bg-map-raised text-map-secondary hover:bg-map-line"
             }`}
         >
           <BookmarkIcon className="w-4 h-4" filled={saved} />
@@ -327,7 +300,7 @@ export default function CourseDetailPanel({
         </button>
         <button
           onClick={onToggleStart}
-          className={`flex-1 h-12 rounded-2xl text-[15px] font-bold text-white transition-all hover:opacity-95 shadow-[0_6px_20px_rgba(22,36,60,0.22)] ${isActive ? "bg-[#3A4860]" : "bg-[#16243C]"
+          className={`flex-1 h-12 rounded-lg text-sm font-semibold text-white transition-colors hover:bg-map-secondary ${isActive ? "bg-map-secondary" : "bg-map-ink"
             }`}
         >
           {isActive ? t("courseDetail.end") : t("courseDetail.view")}
@@ -375,7 +348,7 @@ function TimelineRow({
       <div className="flex flex-col items-center shrink-0">
         {meal ? (
           <div
-            className="w-7 h-7 rounded-[9px] flex items-center justify-center text-[12px] font-bold text-white shrink-0 shadow-sm relative"
+            className="w-7 h-7 rounded-lg flex items-center justify-center text-[12px] font-bold text-white shrink-0 tabular-nums relative"
             style={{ background: accent }}
           >
             {number}
@@ -389,7 +362,7 @@ function TimelineRow({
           </div>
         ) : (
           <div
-            className="w-7 h-7 rounded-full flex items-center justify-center text-[12px] font-bold text-white shrink-0 shadow-sm"
+            className="w-7 h-7 rounded-full flex items-center justify-center text-[12px] font-bold text-white shrink-0 tabular-nums"
             style={{ background: accent }}
           >
             {number}
@@ -403,7 +376,7 @@ function TimelineRow({
       <div className={`flex-1 min-w-0 ${isLast ? "pb-1" : "pb-6"}`}>
         {/* 직전 스톱에서 여기까지의 이동 — 시간표 코스에서만 값이 있다 */}
         {leg && (
-          <p className="text-[11px] text-[#A8A398] mb-1.5 flex items-center gap-1">
+          <p className="text-[11px] text-map-muted mb-1.5 flex items-center gap-1">
             {leg.mode === "walk" ? <IconWalk /> : <IconTransit />}
             {t(leg.mode === "walk" ? "courseDetail.legWalk" : "courseDetail.legTransit", { n: String(leg.min) })}
           </p>
@@ -415,7 +388,7 @@ function TimelineRow({
         )}
         <button onClick={() => onSelectStop(index)} className="w-full text-left group cursor-pointer">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[16px] font-semibold text-[#16243C] group-hover:text-[#2563EB] transition-colors flex items-center gap-1.5 min-w-0">
+            <p className="text-[16px] font-semibold text-map-ink group-hover:text-map-accent transition-colors flex items-center gap-1.5 min-w-0">
               <span className="truncate">{stop.name}</span>
               {stop.adTag && (
                 <span
@@ -427,20 +400,20 @@ function TimelineRow({
                 </span>
               )}
             </p>
-            <span className="text-[12px] font-medium text-[#A8A398] shrink-0">{stop.duration}</span>
+            <span className="text-[12px] font-medium text-map-muted shrink-0">{stop.duration}</span>
           </div>
-          {stop.description && <p className="text-[14px] text-[#7C7870] mt-1.5 leading-[1.6]">{stop.description}</p>}
+          {stop.description && <p className="text-[14px] text-map-secondary mt-1.5 leading-[1.6]">{stop.description}</p>}
           {/* AI 코스: 선정 이유 + 여기서 할 일 (업그레이드된 상세) */}
           {ai && reason && (
             <p className="text-[13px] mt-2 leading-[1.55] flex gap-1.5">
               <span className="font-bold text-[#2563EB] shrink-0">추천 이유</span>
-              <span className="text-[#5C5950]">{reason}</span>
+              <span className="text-map-secondary">{reason}</span>
             </p>
           )}
           {ai && activities.length > 0 && (
             <p className="text-[12.5px] mt-1.5 leading-[1.5] flex gap-1.5">
               <span className="font-bold text-[#2563EB] shrink-0">추천 행동</span>
-              <span className="text-[#8B8678]">{activities.join(" · ")}</span>
+              <span className="text-map-muted">{activities.join(" · ")}</span>
             </p>
           )}
           {cStyle && level && (
@@ -490,26 +463,26 @@ function MealPlaceCard({ place, kindLabel }: { place: MealPlace; kindLabel: Reco
         >
           {kindLabel[place.kind] ?? place.kind}
         </span>
-        <span className="text-[13.5px] font-semibold text-[#16243C] truncate">{place.title}</span>
+        <span className="text-[13.5px] font-semibold text-map-ink truncate">{place.title}</span>
       </div>
       {place.summary && (
-        <p className="text-[11.5px] text-[#7C7870] mt-1 leading-[1.5] line-clamp-2">{place.summary}</p>
+        <p className="text-[11.5px] text-map-secondary mt-1 leading-[1.5] line-clamp-2">{place.summary}</p>
       )}
-      <p className="text-[10.5px] text-[#A8A398] mt-1 tabular-nums flex flex-wrap items-center gap-x-1.5">
+      <p className="text-[10.5px] text-map-muted mt-1 tabular-nums flex flex-wrap items-center gap-x-1.5">
         {place.distKm != null && <span>{place.distKm}km</span>}
         {place.distKm != null && place.useTime && <span className="text-[#E0DBD1]">·</span>}
         {place.useTime && <span className="truncate">{place.useTime}</span>}
       </p>
-      {place.address && <p className="text-[10.5px] text-[#B5B0A6] mt-0.5 truncate">{place.address}</p>}
+      {place.address && <p className="text-[10.5px] text-map-muted mt-0.5 truncate">{place.address}</p>}
     </div>
   );
 }
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex-1 px-2 py-4 text-center">
-      <p className="text-[16px] font-bold text-[#16243C] leading-tight">{value}</p>
-      <p className="text-[12px] text-[#9A958A] mt-1">{label}</p>
+    <div className="flex-1 min-w-0 px-2 py-3 text-center [word-break:keep-all] [overflow-wrap:anywhere]">
+      <p className="text-sm font-bold tabular-nums text-map-ink leading-snug">{value}</p>
+      <p className="text-[12px] text-map-muted mt-1">{label}</p>
     </div>
   );
 }

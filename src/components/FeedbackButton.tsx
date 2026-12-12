@@ -211,7 +211,7 @@ export default function FeedbackButton() {
         onClick={() => setOpen(true)}
         aria-label={t("feedback.button")}
         title={t("feedback.button")}
-        className="fb-fab fixed z-[70] left-4 bottom-[calc(env(safe-area-inset-bottom,0px)+88px)] md:left-auto md:right-6 md:bottom-6 flex h-14 w-14 md:h-[60px] md:w-[60px] items-center justify-center rounded-full bg-white ring-1 ring-black/5 shadow-[0_8px_26px_rgba(16,24,40,0.20)] cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FE9C00]"
+        className="fb-fab fixed z-[70] left-4 bottom-[calc(env(safe-area-inset-bottom,0px)+88px)] md:left-auto md:right-6 md:bottom-6 flex h-14 w-14 md:h-[60px] md:w-[60px] items-center justify-center map-glass-control rounded-full ring-1 ring-black/5 shadow-[0_4px_16px_rgba(16,24,40,0.12)] cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FE9C00]"
       >
         {iconFailed ? (
           <ChatBubblesFallback />

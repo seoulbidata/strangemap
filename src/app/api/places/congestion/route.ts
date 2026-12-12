@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { CONGESTION_SCALE } from "@/lib/placeCongestion";
 import { SEOUL_PLACES } from "@/lib/seoulPlaces";
 
 export interface CongestionData {
@@ -31,9 +32,11 @@ async function fetchOneCongestion(areaName: string): Promise<CongestionData | nu
     if (!items || items.length === 0) return null;
 
     const item = items[0];
+    if (!item.AREA_CONGEST_LVL || !Object.hasOwn(CONGESTION_SCALE, item.AREA_CONGEST_LVL)) return null;
+
     const data: CongestionData = {
       areaName: item.AREA_NM ?? areaName,
-      level: (item.AREA_CONGEST_LVL ?? "보통") as CongestionData["level"],
+      level: item.AREA_CONGEST_LVL as CongestionData["level"],
       message: item.AREA_CONGEST_MSG ?? "",
       ppltnMin: parseInt(item.AREA_PPLTN_MIN ?? "0", 10),
       ppltnMax: parseInt(item.AREA_PPLTN_MAX ?? "0", 10),

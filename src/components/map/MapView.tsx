@@ -22,6 +22,11 @@ import PlaceCard from "@/components/game/PlaceCard";
 import CourseStopCard from "@/components/game/CourseStopCard";
 import AIInfoPanel from "@/components/game/AIInfoPanel";
 import CourseDetailPanel from "@/components/map/CourseDetailPanel";
+import CongestionMapSummary from "@/components/map/CongestionMapSummary";
+import { usePlaceCongestion } from "@/hooks/usePlaceCongestion";
+import { CONGESTION_SCALE, type CongestionBoundaries } from "@/lib/placeCongestion";
+import { renderCongestionHeat } from "@/lib/congestionHeatOverlay";
+import { localizedPlaceName } from "@/i18n/placeNames";
 import { useCourseCollection } from "@/hooks/useCourseCollection";
 import { RouteFlowAnimator, type FlowNaverApi } from "@/lib/routeFlow";
 import {
@@ -101,9 +106,14 @@ type NaverApi = {
     Point: new (x: number, y: number) => NaverPoint;
     Marker: new (options: Record<string, unknown>) => NaverMarker;
     Polyline: new (options: Record<string, unknown>) => NaverOverlay;
+    Polygon: new (options: Record<string, unknown>) => NaverOverlay;
+    GroundOverlay: new (url: string, bounds: NaverLatLngBounds, options: Record<string, unknown>) => NaverOverlay;
     Circle: new (options: Record<string, unknown>) => NaverCircle;
     LatLngBounds: new (from: NaverLatLng, to: NaverLatLng) => NaverLatLngBounds;
-    Event: { addListener: (target: object, eventName: string, listener: () => void) => void };
+    Event: {
+      addListener: (target: object, eventName: string, listener: () => void) => object;
+      removeListener: (handle: object) => void;
+    };
     Position: { RIGHT_BOTTOM: string };
     Service: {
       OrderType: { ADDR: string };
@@ -228,6 +238,11 @@ export default function MapView() {
   // 첫 진입은 서울명소 피드를 연 채로 시작한다. 지도만 떠 있는 화면은 게시자 콘텐츠가 없는
   // 화면이라 애드센스 심사에서 반려된다 — 진입 즉시 실제 목록이 보여야 한다.
   const [sidebarActiveTab, setSidebarActiveTab] = useState<MobileTabId | null>("spot");
+  const showCongestion = sidebarActiveTab === "now";
+  const congestion = usePlaceCongestion(showCongestion);
+  const [congestionBoundaries, setCongestionBoundaries] = useState<CongestionBoundaries | null>(null);
+  const [congestionBoundariesError, setCongestionBoundariesError] = useState(false);
+  const [selectedCongestionArea, setSelectedCongestionArea] = useState<string | null>(null);
   // 길찾기 경로선이 그려진 상태 — 경로 가독성을 위해 코스 시작점 팝업 마커를 숨긴다
   const [routeActive, setRouteActive] = useState(false);
   const isMobile = useMediaQuery("(max-width: 767px)");
@@ -330,12 +345,88 @@ export default function MapView() {
   }, []);
 
   // 코스 시작점 마커 — 첫 진입 시 18개 코스의 stops[0]를 오버레이해 서비스 정체성 노출.
+  useEffect(() => {
+    if (!showCongestion || congestionBoundaries) return;
+    const controller = new AbortController();
+
+    async function loadBoundaries() {
+      try {
+        const response = await fetch("/data/seoul-congestion-areas.json", { signal: controller.signal });
+        if (!response.ok) throw new Error("Failed to load Seoul area boundaries");
+        const result: { areas: CongestionBoundaries } = await response.json();
+        if (!controller.signal.aborted) {
+          setCongestionBoundaries(result.areas);
+          setCongestionBoundariesError(false);
+        }
+      } catch {
+        if (!controller.signal.aborted) setCongestionBoundariesError(true);
+      }
+    }
+
+    void loadBoundaries();
+    return () => controller.abort();
+  }, [showCongestion, congestionBoundaries]);
+
+  const congestionData = congestion.data;
+  useEffect(() => {
+    const map = mapInstance.current;
+    if (!showCongestion || !mapReady || !map || !congestionBoundaries || !congestionData) return;
+
+    const { Polygon, LatLng, Event } = window.naver.maps;
+    const polygons: NaverOverlay[] = [];
+    const listeners: object[] = [];
+    for (const [areaName, data] of Object.entries(congestionData)) {
+      const paths = congestionBoundaries[areaName];
+      const scale = CONGESTION_SCALE[data.level];
+      if (!paths || !scale) continue;
+      const polygon = new Polygon({
+        map,
+        paths: paths.map((ring) => ring.map(([lng, lat]) => new LatLng(lat, lng))),
+        strokeColor: scale.color,
+        fillColor: scale.color,
+        // 구역의 클릭 범위만 유지하고, 선택된 구역의 히트맵만 그린다.
+        strokeOpacity: 0,
+        fillOpacity: 0,
+        clickable: true,
+        zIndex: 20 + scale.order,
+      });
+      polygons.push(polygon);
+      listeners.push(Event.addListener(polygon, "click", () => {
+        setSelectedCongestionArea(areaName);
+        setSelected(null);
+        setDetailCourse(null);
+      }));
+    }
+
+    return () => {
+      listeners.forEach((listener) => Event.removeListener(listener));
+      polygons.forEach((polygon) => polygon.setMap(null));
+    };
+  }, [showCongestion, mapReady, congestionBoundaries, congestionData]);
+
+  const heatLevel = selectedCongestionArea ? congestionData?.[selectedCongestionArea]?.level : undefined;
+  useEffect(() => {
+    const map = mapInstance.current;
+    if (!showCongestion || !mapReady || !map || !selectedCongestionArea || !heatLevel) return;
+    const paths = congestionBoundaries?.[selectedCongestionArea];
+    const scale = CONGESTION_SCALE[heatLevel];
+    if (!paths || !scale) return;
+
+    const heat = renderCongestionHeat(paths, scale.heatColor, scale.haloColor);
+    if (!heat) return;
+    const { GroundOverlay, LatLng, LatLngBounds } = window.naver.maps;
+    const bounds = new LatLngBounds(new LatLng(heat.south, heat.west), new LatLng(heat.north, heat.east));
+    const overlay = new GroundOverlay(heat.url, bounds, { clickable: false });
+    overlay.setMap(map);
+    return () => overlay.setMap(null);
+  }, [selectedCongestionArea, showCongestion, mapReady, congestionBoundaries, heatLevel]);
+
   // 코스/퀘스트 활성 중엔 숨김, 줌<15에선 밀집 지역(광화문 일대 등)을 숫자 배지로 묶는다.
   useEffect(() => {
     if (!mapReady) return;
     startMarkersRef.current.forEach((m) => m.setMap(null));
     startMarkersRef.current = [];
-    if (activeCourse || activeQuest || routeActive) return;
+    if (activeCourse || activeQuest || routeActive || showCongestion) return;
 
     const naver = window.naver;
     const opts = { dimmed: !!activeCultureCategory || showSpots, tiny: mapZoom <= 10 };
@@ -395,7 +486,7 @@ export default function MapView() {
       });
       startMarkersRef.current.push(marker);
     });
-  }, [mapReady, activeCourse, activeQuest, routeActive, activeCultureCategory, showSpots, mapZoom, locale, isMobile, t]);
+  }, [mapReady, activeCourse, activeQuest, routeActive, activeCultureCategory, showSpots, mapZoom, locale, isMobile, t, showCongestion]);
 
   // 문화행사 마커 — 카테고리 선택 시 커스텀 PNG 마커로 렌더링 (최대 100개)
   useEffect(() => {
@@ -1301,6 +1392,58 @@ export default function MapView() {
     }
   };
 
+  const handleSelectCongestionArea = (areaName: string) => {
+    setSelectedCongestionArea(areaName);
+    setSelected(null);
+    setDetailCourse(null);
+    const map = mapInstance.current;
+    if (!map) return;
+
+    const { LatLng, LatLngBounds } = window.naver.maps;
+    const points = congestionBoundaries?.[areaName]?.flat();
+    const height = window.innerHeight;
+    if (points?.length) {
+      const [lng, lat] = points[0];
+      const start = new LatLng(lat, lng);
+      const bounds = new LatLngBounds(start, start);
+      points.forEach(([longitude, latitude]) => bounds.extend(new LatLng(latitude, longitude)));
+      map.fitBounds(bounds, isMobile
+        ? {
+            top: Math.min(112, Math.floor(height * 0.27)),
+            right: 28,
+            bottom: Math.min(Math.max(312, Math.floor(height * 0.45)), Math.floor(height * 0.62)),
+            left: 28,
+            maxZoom: 17,
+          }
+        : { top: 88, right: 72, bottom: Math.min(264, Math.floor(height * 0.48)), left: 420, maxZoom: 17 });
+      return;
+    }
+
+    const place = SEOUL_PLACES.find((entry) => entry.areaName === areaName);
+    if (place) {
+      map.panTo(new LatLng(place.lat, place.lng));
+      map.setZoom(15);
+    }
+  };
+
+  const selectedCongestionPlace = SEOUL_PLACES.find((place) => place.areaName === selectedCongestionArea);
+  const congestionPlace: POIItem | null = selectedCongestionPlace ? {
+    id: `congestion_${selectedCongestionPlace.areaName}`,
+    name: selectedCongestionPlace.displayName,
+    category: selectedCongestionPlace.category,
+    source: "spot",
+    lat: selectedCongestionPlace.lat,
+    lng: selectedCongestionPlace.lng,
+    place: selectedCongestionPlace.place,
+    fee: "",
+  } : null;
+
+  const congestionPanel = {
+    congestion,
+    selectedArea: selectedCongestionArea,
+    onSelectArea: handleSelectCongestionArea,
+  };
+
   // 테마 코스 선택 (지도에 동선 그리기 토글)
   const handleSelectCourse = (course: ThemeCourse) => {
     setActiveCourse((prev) => {
@@ -1559,6 +1702,7 @@ export default function MapView() {
           <Sidebar
             pois={poisData}
             onSelectPOI={handleSelectPOI}
+            congestionPanel={congestionPanel}
             onOpenCourse={handleOpenCourseDetail}
             onCourseReady={handleAICourseReady}
             myCourses={courseDrafts}
@@ -1581,6 +1725,7 @@ export default function MapView() {
           pois={poisData}
           onClose={() => setSidebarActiveTab(null)}
           onSelectPOI={handleSelectPOI}
+          congestionPanel={congestionPanel}
           onOpenCourse={handleOpenCourseDetail}
           activeCourseId={detailCourse?.id ?? activeCourse?.id ?? null}
           onRouteFound={handleRouteFound}
@@ -1647,6 +1792,23 @@ export default function MapView() {
           </button>
         </div>
 
+        {showCongestion && !aiAskingPOI && (
+          <CongestionMapSummary
+            selected={selectedCongestionArea ? {
+              name: localizedPlaceName(
+                selectedCongestionPlace?.displayName ?? selectedCongestionArea,
+                locale,
+              ),
+              location: locale === "ko" ? selectedCongestionPlace?.place : undefined,
+              data: congestionData?.[selectedCongestionArea],
+            } : null}
+            boundariesError={congestionBoundariesError}
+            onClose={() => setSelectedCongestionArea(null)}
+            onAskAI={congestionPlace ? () => setAiAskingPOI(congestionPlace) : undefined}
+            onSetDestination={congestionPlace ? () => void setPlaceAsRouteDestination(congestionPlace) : undefined}
+          />
+        )}
+
         {/* 우상단 언어 전환 버튼 (데스크톱) */}
         <div className="absolute top-3 right-3 z-20 max-md:hidden">
           <LanguageToggle />
@@ -1671,7 +1833,7 @@ export default function MapView() {
         )}
 
         {/* 코스 범례 — 식사 슬롯이 있는 코스에서만. 마커·경로 색이 무엇을 뜻하는지 알려준다 */}
-        {activeCourse?.stops.some(isMealStop) && !activeQuest && (
+        {!showCongestion && activeCourse?.stops.some(isMealStop) && !activeQuest && (
           <div
             className="absolute z-20 flex items-center gap-3 px-3 py-2 map-glass-control rounded-lg border border-map-line shadow-sm pointer-events-none"
             style={{
@@ -1711,7 +1873,7 @@ export default function MapView() {
         )}
 
         {/* 장소 카드 */}
-        {activeStopCard && activeCourse ? (
+        {!showCongestion && activeStopCard && activeCourse ? (
           <CourseStopCard
             course={activeCourse}
             stop={activeStopCard.stop}
@@ -1740,7 +1902,7 @@ export default function MapView() {
             }}
             onEndCourse={handleEndCourse}
           />
-        ) : selected ? (
+        ) : !showCongestion && selected ? (
           <PlaceCard
             poi={selected}
             isQuestTarget={isQuestTarget(selected)}
@@ -1756,7 +1918,7 @@ export default function MapView() {
         <AIInfoPanel poi={aiAskingPOI} onClose={() => setAiAskingPOI(null)} />
 
         {/* 코스 디테일 패널 (우측) */}
-        {detailCourse && (
+        {!showCongestion && detailCourse && (
           <CourseDetailPanel
             course={detailCourse}
             isActive={activeCourse?.id === detailCourse.id}

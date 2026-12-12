@@ -5,7 +5,7 @@ import type { POIItem } from "@/app/api/poi/route";
 import type { ThemeCourse } from "@/data/themeCourses";
 import CulturePanel from "@/components/sidebar/CulturePanel";
 import SeoulSpotPanel from "@/components/sidebar/SeoulSpotPanel";
-import NowRecommendPanel from "@/components/sidebar/NowRecommendPanel";
+import NowRecommendPanel, { type NowRecommendPanelProps } from "@/components/sidebar/NowRecommendPanel";
 import SearchPanel from "@/components/sidebar/SearchPanel";
 import SearchRoadPanel, { type RouteDrawPayload, type RouteSearchCache } from "@/components/sidebar/SearchRoadPanel";
 import CourseCollection from "@/components/sidebar/CourseCollection";
@@ -17,6 +17,7 @@ interface Props {
   pois: POIItem[];
   onClose: () => void;
   onSelectPOI: (poi: POIItem) => void;
+  congestionPanel: NowRecommendPanelProps;
   onOpenCourse: (course: ThemeCourse) => void;
   activeCourseId: string | null;
   onRouteFound?: (payload: RouteDrawPayload) => void;
@@ -36,6 +37,7 @@ export default function MobilePanel({
   pois,
   onClose,
   onSelectPOI,
+  congestionPanel,
   onOpenCourse,
   activeCourseId,
   onRouteFound,
@@ -73,7 +75,7 @@ export default function MobilePanel({
       setLastActiveTab(activeTab);
       // 첫 진입은 탭이 이미 열린 채로 마운트된다(사용자가 누른 게 아니다).
       // 그때만 낮게 열어 지도를 덜 가리고, 이후 사용자가 직접 연 탭은 평소대로 medium.
-      setSnap(isInitialOpen.current ? "half" : "medium");
+      setSnap(isInitialOpen.current || activeTab === "now" ? "half" : "medium");
     } else {
       setSnap("closed");
     }
@@ -227,7 +229,7 @@ export default function MobilePanel({
             activeCourseId={activeCourseId}
           />
         )}
-        {displayTab === "now" && <NowRecommendPanel onSelectPOI={onSelectPOI} />}
+        {displayTab === "now" && <NowRecommendPanel {...congestionPanel} />}
       </div>
     </div>
   );

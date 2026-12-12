@@ -9,7 +9,7 @@ import CulturePanel from "./CulturePanel";
 import SeoulSpotPanel from "./SeoulSpotPanel";
 import CourseCollection from "./CourseCollection";
 import MyCoursePanel from "./MyCoursePanel";
-import NowRecommendPanel from "./NowRecommendPanel";
+import NowRecommendPanel, { type NowRecommendPanelProps } from "./NowRecommendPanel";
 import SearchRoadPanel, { type RouteDrawPayload, type RouteSearchCache } from "./SearchRoadPanel";
 import { useLocale } from "@/i18n/LocaleContext";
 import type { UIKey } from "@/i18n/ui.ko";
@@ -17,6 +17,7 @@ import type { UIKey } from "@/i18n/ui.ko";
 interface Props {
   pois: POIItem[];
   onSelectPOI: (poi: POIItem) => void;
+  congestionPanel: NowRecommendPanelProps;
   onOpenCourse: (course: ThemeCourse) => void;
   /** 나만의 코스 생성 완료 → 저장 + 지도 렌더 + 상세 패널 */
   onCourseReady?: (course: ThemeCourse) => void;
@@ -51,6 +52,7 @@ const TABS: { id: TabId; labelKey: UIKey; icon: string }[] = [
 export default function Sidebar({
   pois,
   onSelectPOI,
+  congestionPanel,
   onOpenCourse,
   onCourseReady,
   myCourses,
@@ -141,7 +143,7 @@ export default function Sidebar({
             />
           )}
           {activeTab === "now" && (
-            <NowRecommendPanel onSelectPOI={onSelectPOI} />
+            <NowRecommendPanel {...congestionPanel} />
           )}
           {activeTab === "route" && routeCacheRef && (
             <SearchRoadPanel

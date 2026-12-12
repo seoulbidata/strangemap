@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import type { POIItem } from "@/app/api/poi/route";
+import { useState, useEffect } from "react";
+import type { usePlaceCongestion } from "@/hooks/usePlaceCongestion";
 import { SEOUL_PLACES, CATEGORIES, isPlaceOpen, type CategoryFilter } from "@/lib/seoulPlaces";
 import type { CongestionData } from "@/app/api/places/congestion/route";
 import { FeedShell, FilterPills } from "./_feedKit";
@@ -9,29 +9,15 @@ import { useLocale } from "@/i18n/LocaleContext";
 import { categoryLabel, congestionLabel, SORT_ORDER_EN, type Locale } from "@/i18n/enums";
 import { localizedPlaceDesc, localizedPlaceName } from "@/i18n/placeNames";
 
-interface Props {
-  onSelectPOI: (poi: POIItem) => void;
+import { CONGESTION_SCALE } from "@/lib/placeCongestion";
+
+export interface NowRecommendPanelProps {
+  congestion: ReturnType<typeof usePlaceCongestion>;
+  selectedArea: string | null;
+  onSelectArea: (areaName: string) => void;
 }
 
 type SortOrder = "여유순" | "혼잡순";
-type CongestLevel = CongestionData["level"];
-
-// API: 여유/보통/약간 붐빔/붐빔 → 표시: 여유/보통/혼잡/매우 혼잡
-const LEVEL_LABEL: Record<CongestLevel, string> = {
-  여유: "여유",
-  보통: "보통",
-  "약간 붐빔": "혼잡",
-  붐빔: "매우 혼잡",
-};
-
-const LEVEL_STYLE: Record<CongestLevel, { bg: string; text: string; border: string }> = {
-  여유: { bg: "#F0FDF4", text: "#16A34A", border: "#BBF7D0" },
-  보통: { bg: "#FFFBEB", text: "#D97706", border: "#FDE68A" },
-  "약간 붐빔": { bg: "#FFF7ED", text: "#EA580C", border: "#FED7AA" },
-  붐빔: { bg: "#FFF1F2", text: "#DC2626", border: "#FECDD3" },
-};
-
-const LEVEL_ORDER: Record<CongestLevel, number> = { 여유: 0, 보통: 1, "약간 붐빔": 2, 붐빔: 3 };
 
 // 서울시 API는 인원을 min~max 범위로 주므로 최대값을 대표값으로 사용한다.
 // max가 비어있으면(0) min을, 둘 다 없으면 0을 반환.
@@ -58,39 +44,12 @@ function UsersIcon() {
   );
 }
 
-export default function NowRecommendPanel({ onSelectPOI }: Props) {
+export default function NowRecommendPanel({ congestion, selectedArea, onSelectArea }: NowRecommendPanelProps) {
   const { t, locale } = useLocale();
   const [now, setNow] = useState(new Date());
   const [category, setCategory] = useState<CategoryFilter>("전체");
   const [sortOrder, setSortOrder] = useState<SortOrder>("여유순");
-  const [congestionMap, setCongestionMap] = useState<Record<string, CongestionData>>({});
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
-  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
-  const [error, setError] = useState(false);
-
-  const fetchData = useCallback(async (isRefresh = false) => {
-    if (isRefresh) setRefreshing(true);
-    setError(false);
-    try {
-      const res = await fetch("/api/places/congestion");
-      if (!res.ok) throw new Error("fetch failed");
-      const data: Record<string, CongestionData> = await res.json();
-      setCongestionMap(data);
-      setLastUpdated(new Date());
-    } catch {
-      setError(true);
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchData();
-    const id = setInterval(() => fetchData(), 5 * 60 * 1000);
-    return () => clearInterval(id);
-  }, [fetchData]);
+  const { data: congestionMap, updatedAt: lastUpdated, loading, refreshing, error, refresh } = congestion;
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 60_000);
@@ -108,15 +67,15 @@ export default function NowRecommendPanel({ onSelectPOI }: Props) {
   });
 
   const sortedPlaces = [...visiblePlaces].sort((a, b) => {
-    const la = congestionMap[a.areaName];
-    const lb = congestionMap[b.areaName];
-    const oa = la ? LEVEL_ORDER[la.level] : 1;
-    const ob = lb ? LEVEL_ORDER[lb.level] : 1;
+    const la = congestionMap?.[a.areaName];
+    const lb = congestionMap?.[b.areaName];
+    const oa = la ? CONGESTION_SCALE[la.level]?.order ?? 1 : 1;
+    const ob = lb ? CONGESTION_SCALE[lb.level]?.order ?? 1 : 1;
     return sortOrder === "여유순" ? oa - ob : ob - oa;
   });
 
   const uncrowdedCount = visiblePlaces.filter((p) => {
-    const c = congestionMap[p.areaName];
+    const c = congestionMap?.[p.areaName];
     return c && (c.level === "여유" || c.level === "보통");
   }).length;
 
@@ -200,30 +159,21 @@ export default function NowRecommendPanel({ onSelectPOI }: Props) {
           </div>
         ) : (
           <div className="space-y-5">
-            {sortedPlaces.map((place, i) => {
-              const cData = congestionMap[place.areaName];
+            {sortedPlaces.map((place) => {
+              const cData = congestionMap?.[place.areaName];
               const level = cData?.level;
-              const cStyle = level ? LEVEL_STYLE[level] : null;
+              const cStyle = level ? CONGESTION_SCALE[level] : null;
               const ppltn = cData ? estimatePpltn(cData) : 0;
               const ppltnText = ppltn > 0 ? formatPpltn(ppltn, locale) : null;
               return (
                 <div
                   key={place.areaName}
+                  data-active={selectedArea === place.areaName}
                   className="map-glass-card map-glass-lift group relative rounded-xl border overflow-hidden"
                 >
                   <button
-                    onClick={() =>
-                      onSelectPOI({
-                        id: `congestion_${i}`,
-                        name: place.displayName,
-                        category: place.category,
-                        source: "spot",
-                        lat: place.lat,
-                        lng: place.lng,
-                        place: place.place,
-                        fee: "",
-                      })
-                    }
+                    onClick={() => onSelectArea(place.areaName)}
+                    aria-current={selectedArea === place.areaName || undefined}
                     className="w-full text-left block px-5 py-4"
                   >
                     <div className="flex items-center justify-between gap-3">
@@ -233,10 +183,10 @@ export default function NowRecommendPanel({ onSelectPOI }: Props) {
                       {cStyle && level ? (
                         <span
                           className="shrink-0 inline-flex items-center gap-1.5 text-[12px] font-semibold px-2.5 py-1 rounded-full"
-                          style={{ background: cStyle.bg, color: cStyle.text }}
+                          style={{ background: cStyle.bg, color: cStyle.color }}
                         >
-                          <span className="w-1.5 h-1.5 rounded-full" style={{ background: cStyle.text }} />
-                          {congestionLabel(LEVEL_LABEL[level], locale)}
+                          <span className="w-1.5 h-1.5 rounded-full" style={{ background: cStyle.color }} />
+                          {congestionLabel(cStyle.label, locale)}
                         </span>
                       ) : (
                         !loading && (
@@ -269,7 +219,7 @@ export default function NowRecommendPanel({ onSelectPOI }: Props) {
       {/* 새로고침 */}
       <div className="px-5 pt-3 pb-5 bg-gradient-to-t from-[#FBFAF7] via-[#FBFAF7] to-transparent">
         <button
-          onClick={() => fetchData(true)}
+          onClick={refresh}
           disabled={refreshing || loading}
           className="w-full py-3 rounded-2xl bg-white border border-map-line text-[13px] font-semibold text-map-secondary hover:border-[#D6D1C7] transition-colors disabled:opacity-50"
         >

@@ -574,7 +574,7 @@ export default function MapView() {
       const meal = isMealStop(stop);
       const isFirst = num === 1;
       const isLast = num === timedView.length;
-      const size = meal ? 30 : isFirst || isLast ? 36 : 28;
+      const size = isFirst || isLast ? 32 : 28;
       const bg = meal ? MEAL_COLOR : segColor(num - 1);
 
       const latlng = new naver.maps.LatLng(stop.lat, stop.lng);
@@ -593,15 +593,15 @@ export default function MapView() {
                 <div style="
                   width:${size}px;height:${size}px;border-radius:${Math.round(size * 0.32)}px;
                   background:${bg};
-                  border:3px solid #fff;
-                  box-shadow:0 2px 10px rgba(0,0,0,0.28);
+                  border:1px solid #fff;
+                  box-shadow:0 1px 4px rgba(0,0,0,0.22);
                   display:flex;align-items:center;justify-content:center;
                   font-weight:700;font-size:12px;color:#fff;cursor:pointer;
                   font-family:var(--font-seoul-alrim),system-ui,sans-serif;
                 ">${num}</div>
                 <div style="
                   position:absolute;top:-5px;right:-5px;width:16px;height:16px;border-radius:50%;
-                  background:#fff;border:1.5px solid ${MEAL_COLOR_DEEP};
+                  background:#fff;border:1px solid ${MEAL_COLOR_DEEP};
                   display:flex;align-items:center;justify-content:center;
                   box-shadow:0 1px 3px rgba(0,0,0,0.2);
                 ">
@@ -614,8 +614,8 @@ export default function MapView() {
             : `<div style="
             width:${size}px;height:${size}px;border-radius:50%;
             background:${bg};
-            border:3px solid #fff;
-            box-shadow:0 2px 10px rgba(0,0,0,0.25);
+            border:1px solid #fff;
+            box-shadow:0 1px 4px rgba(0,0,0,0.22);
             display:flex;align-items:center;justify-content:center;
             font-weight:700;font-size:${isFirst || isLast ? 14 : 12}px;
             color:#fff;cursor:pointer;
@@ -645,8 +645,8 @@ export default function MapView() {
         icon: {
           content: `<div style="
             width:24px;height:24px;border-radius:50%;
-            background:#fff;border:2.5px dashed ${baseColor};
-            box-shadow:0 2px 8px rgba(0,0,0,0.18);
+            background:#fff;border:1px dashed ${baseColor};
+            box-shadow:0 1px 4px rgba(0,0,0,0.16);
             display:flex;align-items:center;justify-content:center;cursor:pointer;
           ">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none">

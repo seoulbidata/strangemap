@@ -2,7 +2,7 @@ import type { ThemeCourse } from "@/data/themeCourses";
 
 /**
  * 첫 진입 시 지도에 뿌리는 "코스 시작점" 오버레이 마커의 HTML 생성 + 근접 그룹핑.
- * 스타일 클래스(.crs-start*)는 globals.css에 정의 — :hover/keyframes는 인라인 불가.
+ * 스타일 클래스(.crs-start*)는 globals.css에 정의한다.
  */
 
 /** 히어로 원본(최대 3MB급) 대신 Next 이미지 옵티마이저의 96px 리사이즈본을 쓴다 (q=75: Next 16 기본 허용값) */
@@ -10,9 +10,9 @@ export function startMarkerThumb(courseId: string): string {
   return `/_next/image?url=${encodeURIComponent(`/courses/heroes/${courseId}.jpg`)}&w=96&q=75`;
 }
 
-/** 링(48px) + 꼬리(9px, -2px 겹침) 기준 좌표 앵커. tiny 모드는 16px dot 중심 */
+/** 오버레이의 중심을 지도 좌표에 맞춘다. */
 export function startMarkerAnchor(tiny: boolean): { x: number; y: number } {
-  return tiny ? { x: 8, y: 8 } : { x: 24, y: 55 };
+  return tiny ? { x: 8, y: 8 } : { x: 20, y: 20 };
 }
 
 export interface StartMarkerOpts {
@@ -21,29 +21,24 @@ export interface StartMarkerOpts {
 }
 
 export function buildStartMarkerHTML(course: ThemeCourse, label: string, opts: StartMarkerOpts): string {
-  if (opts.tiny) {
-    return `<div class="crs-start is-tiny${opts.dimmed ? " is-dimmed" : ""}" style="--c:${course.color}"></div>`;
-  }
-  // 이미지 404여도 뒤의 테마 그라데이션이 남는 이중 background (courseHeroBackground와 동일한 폴백 철학)
-  const bg = `url('${startMarkerThumb(course.id)}'), linear-gradient(150deg, ${course.color}, ${course.color}CC)`;
-  return `
-    <div class="crs-start${opts.dimmed ? " is-dimmed" : ""}" style="--c:${course.color}">
-      <div class="crs-start-label">${escapeHtml(label)}</div>
-      <div class="crs-start-ring"><div class="crs-start-img" style="background-image:${bg}"></div></div>
-      <div class="crs-start-tail"></div>
-    </div>`;
+  const photo = opts.tiny
+    ? ""
+    : `<span class="crs-start-img" style="background-image:url('${startMarkerThumb(course.id)}')" aria-hidden="true"></span>`;
+  return markerButton(label, opts, photo);
 }
 
 export function buildClusterMarkerHTML(count: number, label: string, opts: StartMarkerOpts): string {
-  if (opts.tiny) {
-    return `<div class="crs-start is-tiny${opts.dimmed ? " is-dimmed" : ""}" style="--c:#16243C"></div>`;
-  }
+  const countLabel = opts.tiny ? "" : `<span class="crs-start-count" aria-hidden="true">${count}</span>`;
+  return markerButton(label, opts, countLabel);
+}
+
+function markerButton(label: string, opts: StartMarkerOpts, content: string): string {
+  const safeLabel = escapeHtml(label);
   return `
-    <div class="crs-start${opts.dimmed ? " is-dimmed" : ""}" style="--c:#16243C">
-      <div class="crs-start-label">${escapeHtml(label)}</div>
-      <div class="crs-start-ring"><div class="crs-start-count">${count}</div></div>
-      <div class="crs-start-tail"></div>
-    </div>`;
+    <button type="button" class="crs-start${opts.tiny ? " is-tiny" : ""}${opts.dimmed ? " is-dimmed" : ""}" aria-label="${safeLabel}">
+      ${content}
+      <span class="crs-start-label" aria-hidden="true">${safeLabel}</span>
+    </button>`;
 }
 
 function escapeHtml(s: string): string {

@@ -14,7 +14,7 @@ import { AD_CLIENT, IN_FEED_SLOT, IN_FEED_LAYOUT_KEY, useAdSensePush } from "./a
  */
 export default function AdFeedCard() {
   const { t } = useLocale();
-  const insRef = useAdSensePush();
+  const { insRef, ready } = useAdSensePush();
 
   return (
     <div className="relative rounded-[22px] bg-white overflow-hidden shadow-[0_6px_24px_rgba(20,30,50,0.07)]">
@@ -23,7 +23,7 @@ export default function AdFeedCard() {
       </span>
       <ins
         ref={insRef}
-        className="adsbygoogle"
+        className={ready ? "adsbygoogle" : undefined}
         style={{ display: "block" }}
         data-ad-client={AD_CLIENT}
         data-ad-slot={IN_FEED_SLOT}

@@ -5,6 +5,7 @@ import Image from "next/image";
 import type { MobileTabId } from "@/components/mobile/MobileNavigation";
 import { CULTURE_CATEGORIES, type CultureCategory } from "@/lib/cultureCategories";
 import LanguageToggle from "@/components/LanguageToggle";
+import TravelLinks from "@/components/TravelLinks";
 import { useLocale } from "@/i18n/LocaleContext";
 import { categoryLabel } from "@/i18n/enums";
 
@@ -115,6 +116,9 @@ export default function MobileMapControls({
               <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[#FE9C00]" />
               {t("sidebar.tab.spot")}
             </button>
+            <div className="map-glass-control flex h-9 shrink-0 items-center rounded-lg border border-map-line px-3 text-map-secondary shadow-sm">
+              <TravelLinks compact />
+            </div>
           </div>
 
           {/* 아코디언 형태로 열리는 문화행사 카테고리 선택기 */}

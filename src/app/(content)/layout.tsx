@@ -1,3 +1,4 @@
+import MapLink from "@/components/analytics/MapLink";
 import Link from "next/link";
 import Image from "next/image";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/seo";
@@ -41,12 +42,11 @@ export default function ContentLayout({ children }: { children: React.ReactNode 
               서울 명소
             </Link>
           </nav>
-          <Link
-            href="/"
+          <MapLink
             className="ml-auto shrink-0 rounded-xl bg-[#FE9C00] px-3 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#E08800] sm:text-sm"
           >
             실시간 지도 열기
-          </Link>
+          </MapLink>
         </div>
       </header>
 
@@ -62,15 +62,16 @@ export default function ContentLayout({ children }: { children: React.ReactNode 
             취향과 일정에 맞춘 서울 여행 코스를 AI가 만들어 드립니다.
           </p>
           <nav aria-label="푸터 메뉴" className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <Link href="/" className="text-[#57534E] hover:text-[#B45309]">
+            <MapLink className="text-[#57534E] hover:text-[#B45309]">
               실시간 혼잡도 지도
-            </Link>
+            </MapLink>
             <Link href="/courses" className="text-[#57534E] hover:text-[#B45309]">
               서울 여행 코스
             </Link>
             <Link href="/spots" className="text-[#57534E] hover:text-[#B45309]">
               서울 명소
             </Link>
+            <Link href="/congestion" className="text-[#57534E] hover:text-[#B45309]">서울 혼잡도 보는 법</Link>
             {/* 방침은 찾을 수 있어야 의미가 있다 — 애드센스 심사도 도달 가능한 링크를 본다. */}
             <Link href="/privacy" className="text-[#57534E] hover:text-[#B45309]">
               개인정보처리방침

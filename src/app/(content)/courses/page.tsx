@@ -1,3 +1,5 @@
+import BottomBanner from "@/components/ads/BottomBanner";
+import MapLink from "@/components/analytics/MapLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -68,7 +70,7 @@ export default function CoursesPage() {
           어디부터 가야 할지 막막할 때 그대로 따라 걸을 수 있는 서울 테마 코스를 모았습니다.
           조선 왕궁을 잇는 역사 산책부터 한강 야경, 드라마·K팝 촬영지 순례, 성수·북촌 같은 동네
           탐방까지 — 코스마다 방문 순서와 머무는 시간, 이동 거리, 예상 비용을 함께 정리했습니다.
-          출발 전에는 <Link href="/" className="font-semibold text-[#B45309] underline underline-offset-2">실시간 혼잡도 지도</Link>
+          출발 전에는 <MapLink className="font-semibold text-[#B45309] underline underline-offset-2">실시간 혼잡도 지도</MapLink>
           에서 지금 각 장소가 얼마나 붐비는지 확인하고 순서를 바꿔도 좋습니다.
         </p>
 
@@ -135,6 +137,7 @@ export default function CoursesPage() {
           );
         })}
       </div>
+      <BottomBanner />
     </>
   );
 }

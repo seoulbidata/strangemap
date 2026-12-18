@@ -1,8 +1,11 @@
+import BottomBanner from "@/components/ads/BottomBanner";
+import MapLink from "@/components/analytics/MapLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCoursesContainingPlace } from "@/lib/content/courses";
+import { SPOT_GUIDES } from "@/lib/content/spot-guides";
+import { getCourseBySlug, getCoursesContainingPlace } from "@/lib/content/courses";
 import { BEST_TIME_LABEL, getNearbySpots, getSpotBySlug, getSpots } from "@/lib/content/spots";
 import { SITE_NAME, absoluteUrl, breadcrumbLd, clampDescription, jsonLd } from "@/lib/seo";
 
@@ -17,10 +20,11 @@ export function generateStaticParams() {
 /** 명소 데이터엔 설명 문장이 없어, 있는 사실만으로 검색결과용 요약을 만든다(허위 서술 방지). */
 function summarize(spot: NonNullable<ReturnType<typeof getSpotBySlug>>): string {
   const parts = [
-    `${spot.name}(${spot.spotCategory})은(는) ${spot.place}에 있습니다.`,
+    `${spot.name} 방문 안내 | ${spot.place}.`,
     spot.operating_time && `운영시간 ${spot.operating_time}.`,
     spot.fee && `이용요금 ${spot.fee}.`,
     spot.subway && `${spot.subway}`,
+    SPOT_GUIDES[spot.slug]?.tip,
   ].filter(Boolean);
   return clampDescription(parts.join(" "));
 }
@@ -32,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const path = `/spots/${spot.slug}`;
   return {
-    title: `${spot.name} — 위치·운영시간·입장료·가는 법`,
+    title: SPOT_GUIDES[spot.slug]?.title ?? `${spot.name} — 위치·운영시간·이용요금·가는 법`,
     description: summarize(spot),
     keywords: [spot.name, `${spot.name} 가는 법`, `${spot.name} 운영시간`, spot.spotCategory, "서울 가볼만한곳"],
     alternates: { canonical: path },
@@ -54,11 +58,13 @@ export default async function SpotDetailPage({ params }: Props) {
 
   const nearby = getNearbySpots(spot);
   const courses = getCoursesContainingPlace(spot.name);
+  const guide = SPOT_GUIDES[spot.slug];
+  const guideSpots = (guide?.spots ?? []).map(getSpotBySlug).filter((entry) => entry !== undefined);
+  const guideCourses = (guide?.courses ?? []).map(getCourseBySlug).filter((entry) => entry !== undefined);
 
   const facts: [string, string | null][] = [
     ["주소", spot.place],
     ["운영시간", spot.operating_time],
-    ["이용요금", spot.fee],
     ["추천 시간대", BEST_TIME_LABEL[spot.bestTime]],
     ["문의", spot.tel],
     ["주차", spot.parking],
@@ -86,8 +92,8 @@ export default async function SpotDetailPage({ params }: Props) {
       geo: { "@type": "GeoCoordinates", latitude: spot.lat, longitude: spot.lng },
       ...(spot.tel ? { telephone: spot.tel } : {}),
       ...(spot.url ? { sameAs: [spot.url] } : {}),
-      ...(spot.operating_time ? { openingHours: spot.operating_time } : {}),
-      isAccessibleForFree: /무료|없음/.test(spot.fee ?? ""),
+      // 한복 착용 등 조건부 면제와 유료 시설이 섞인 경우는 원문으로만 안내한다.
+      ...(spot.fee?.trim() === "무료" ? { isAccessibleForFree: true } : {}),
     },
   ];
 
@@ -117,6 +123,11 @@ export default async function SpotDetailPage({ params }: Props) {
         </h1>
         <p className="mt-2 text-[15px] text-[#78716C]">{spot.place}</p>
 
+        <p className="mt-3 text-sm leading-relaxed text-[#44403C]">
+          {spot.fee && <>이용요금 · {spot.fee}<br /></>}
+          {nearby[0] && <>가장 가까운 등록 명소는 <Link className="underline" href={`/spots/${nearby[0].spot.slug}`}>{nearby[0].spot.name}</Link>입니다. 직선거리로 약 {Math.round(nearby[0].km * 1000).toLocaleString("ko-KR")}m 떨어져 있습니다.</>}
+        </p>
+
         <div className="relative mt-6 aspect-[3/2] w-full overflow-hidden rounded-2xl bg-[#F5F2EC]">
           <Image
             src={spot.image}
@@ -127,6 +138,22 @@ export default async function SpotDetailPage({ params }: Props) {
             priority
           />
         </div>
+
+        {guide && (
+          <section className="mt-8 rounded-2xl border border-[#FDECC8] bg-white p-5">
+            <h2 className="text-xl font-extrabold text-[#1B3A6B]">{spot.name} 방문 전 알아두면 좋은 점</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#44403C]">{guide.tip}</p>
+            <h3 className="mt-5 text-sm font-bold text-[#1B3A6B]">함께 살펴볼 서울 명소와 여행 코스</h3>
+            <ul className="mt-2 space-y-2 text-sm">
+              {guideSpots.map((entry) => (
+                <li key={entry.slug}><Link href={`/spots/${entry.slug}`} className="font-medium text-[#B45309] underline underline-offset-2">{entry.name} 방문 안내</Link></li>
+              ))}
+              {guideCourses.map((entry) => (
+                <li key={entry.slug}><Link href={`/courses/${entry.slug}`} className="font-medium text-[#B45309] underline underline-offset-2">{entry.course.title}</Link></li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="mt-8">
           <h2 className="text-xl font-extrabold text-[#1B3A6B]">기본 정보</h2>
@@ -158,7 +185,7 @@ export default async function SpotDetailPage({ params }: Props) {
         </section>
 
         <section className="mt-10">
-          <h2 className="text-xl font-extrabold text-[#1B3A6B]">가는 방법</h2>
+          <h2 className="text-xl font-extrabold text-[#1B3A6B]">{spot.name}까지 대중교통으로 어떻게 가나요?</h2>
           <dl className="mt-4 space-y-3">
             {spot.subway && (
               <div className="rounded-xl bg-white px-4 py-3 ring-1 ring-[#FDECC8]">
@@ -174,11 +201,10 @@ export default async function SpotDetailPage({ params }: Props) {
             )}
           </dl>
           <p className="mt-4 text-sm text-[#78716C]">
-            <Link href="/" className="font-semibold text-[#B45309] underline underline-offset-2">
+            <MapLink className="font-semibold text-[#B45309] underline underline-offset-2">
               실시간 혼잡도 지도
-            </Link>
-            에서 {spot.name} 주변이 지금 얼마나 붐비는지, 어느 지하철·버스 노선이 여유로운지 확인할 수
-            있습니다.
+            </MapLink>
+            에서 가까운 구역의 혼잡도와 관측 시각을 확인하세요. 시설 내부 대기 시간은 별도로 확인해야 합니다.
           </p>
         </section>
 
@@ -266,6 +292,7 @@ export default async function SpotDetailPage({ params }: Props) {
           </ul>
         </section>
       </article>
+      <BottomBanner />
     </>
   );
 }

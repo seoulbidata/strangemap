@@ -11,32 +11,44 @@
  *  · hover/focus-visible 등 포인터·키보드 전용 상태
  */
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import TravelLinks from "@/components/TravelLinks";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useLocale } from "@/i18n/LocaleContext";
 
 const STORAGE_KEY = "seoulro_welcome_dismissed";
 const CACHE_MINUTES = 60;
 
+function subscribeToStorage(notify: () => void) {
+  window.addEventListener("storage", notify);
+  return () => window.removeEventListener("storage", notify);
+}
+
+function shouldWelcome() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const dismissedAt = raw && JSON.parse(raw)?.dismissedAt;
+    return !Number.isFinite(dismissedAt) || Date.now() - dismissedAt >= CACHE_MINUTES * 60_000;
+  } catch {
+    return true;
+  }
+}
+
 export default function WelcomeModal() {
-  const [visible, setVisible] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const welcome = useSyncExternalStore(subscribeToStorage, shouldWelcome, () => false);
+  const visible = welcome && !dismissed;
   const { t } = useLocale();
   const dialogRef = useRef<HTMLDivElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
 
-  useEffect(() => {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const { dismissedAt } = JSON.parse(raw);
-      const elapsed = (Date.now() - dismissedAt) / 1000 / 60;
-      if (elapsed < CACHE_MINUTES) return;
-    }
-    setVisible(true);
-  }, []);
-
   const dismiss = useCallback(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ dismissedAt: Date.now() }));
-    setVisible(false);
+    setDismissed(true);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ dismissedAt: Date.now() }));
+    } catch {
+      // 저장소를 차단한 브라우저에서도 현재 화면은 닫을 수 있다.
+    }
   }, []);
 
   // 열려 있는 동안 — 배경 스크롤 잠금 · 포커스 이동/복원 · ESC 닫기 · Tab 트랩
@@ -136,6 +148,7 @@ export default function WelcomeModal() {
             <p id="welcome-intro" className="mt-5 text-sm leading-relaxed text-white/80 [word-break:keep-all]">
               {t("welcome.intro")}
             </p>
+            <TravelLinks />
           </div>
         </aside>
 

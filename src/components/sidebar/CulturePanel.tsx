@@ -6,7 +6,7 @@ import { CULTURE_CATEGORIES, type CultureCategory } from "@/lib/cultureCategorie
 import { FeedShell, FeedHeader, FilterPills, FeedCard, HeroChip } from "./_feedKit";
 import { useLocale } from "@/i18n/LocaleContext";
 import { categoryLabel } from "@/i18n/enums";
-import AdFeedCard, { inFeedAdReady, AD_EVERY } from "@/components/ads/AdFeedCard";
+import AdFeedCard, { inFeedAdReady, AD_EVERY, MAX_FEED_ADS } from "@/components/ads/AdFeedCard";
 
 interface Props {
   pois: POIItem[];
@@ -116,8 +116,8 @@ export default function CulturePanel({ pois, onSelectPOI }: Props) {
                       </div>
                     </div>
                   </FeedCard>
-                  {/* 카드 AD_EVERY개마다 한 장. 목록 맨 끝에는 붙이지 않는다. */}
-                  {inFeedAdReady && (i + 1) % AD_EVERY === 0 && i < culturePOIs.length - 1 && <AdFeedCard />}
+                  {/* 첫 두 광고 위치에만 삽입한다. 목록 마지막은 피한다. */}
+                  {inFeedAdReady && (i + 1) % AD_EVERY === 0 && i + 1 <= AD_EVERY * MAX_FEED_ADS && i < culturePOIs.length - 1 && <AdFeedCard />}
                   </Fragment>
                 );
               })}

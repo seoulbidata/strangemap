@@ -42,7 +42,6 @@ import { fetchLibrarySegment } from "@/lib/segmentLibrary";
 import Sidebar from "@/components/sidebar/Sidebar";
 import CultureSpeedDial from "@/components/map/CultureSpeedDial";
 import MobileNavigation, { type MobileTabId } from "@/components/mobile/MobileNavigation";
-import AdSenseScript from "@/components/ads/AdSenseScript";
 import MobilePanel from "@/components/mobile/MobilePanel";
 import MobileMapControls from "@/components/mobile/MobileMapControls";
 import type { RouteDrawPayload, RouteSearchCache } from "@/components/sidebar/SearchRoadPanel";
@@ -50,6 +49,7 @@ import { CATEGORY_MARKER, type CultureCategory } from "@/lib/cultureCategories";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useLocale } from "@/i18n/LocaleContext";
 import LanguageToggle from "@/components/LanguageToggle";
+import TravelLinks from "@/components/TravelLinks";
 
 declare global {
   interface Window { naver: NaverApi; }
@@ -1689,8 +1689,6 @@ export default function MapView() {
         onLoad={handleNaverLoad}
       />
 
-      <AdSenseScript activeTab={sidebarActiveTab} pois={poisData} />
-
       <div className="relative w-full h-full bg-map-paper">
         {/* 지도 */}
         <div className="absolute inset-0">
@@ -1810,8 +1808,11 @@ export default function MapView() {
         )}
 
         {/* 우상단 언어 전환 버튼 (데스크톱) */}
-        <div className="absolute top-3 right-3 z-20 max-md:hidden">
+        <div className="absolute top-3 right-3 z-20 flex flex-col items-end gap-2 max-md:hidden">
           <LanguageToggle />
+          <div className="map-glass-control rounded-lg border border-map-line px-3 py-2 text-map-secondary shadow-sm">
+            <TravelLinks compact />
+          </div>
         </div>
 
         {locationMessage && locationStatus !== "idle" && (

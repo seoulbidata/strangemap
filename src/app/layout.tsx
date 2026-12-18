@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     images: [{ url: "/og/default.jpg", width: 1200, height: 630, alt: `${SITE_NAME} — ${SITE_TAGLINE}` }],
   },
   // 애드센스 사이트 소유 확인용. 광고 스크립트 자체는 여기 두지 않는다 —
-  // 콘텐츠가 있는 피드에서만 AdSenseScript가 불러온다. (public/ads.txt와 이 메타가 소유권 확인 담당)
+  // 실제 광고 영역에서만 AdSenseScript가 불러온다. (public/ads.txt와 이 메타가 소유권 확인 담당)
   other: {
     "google-adsense-account": "ca-pub-7327215771002130",
   },

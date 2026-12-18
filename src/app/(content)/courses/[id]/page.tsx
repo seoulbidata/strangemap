@@ -1,3 +1,5 @@
+import BottomBanner from "@/components/ads/BottomBanner";
+import MapLink from "@/components/analytics/MapLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,22 +24,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const { course, hero, placeCount } = entry;
   const path = `/courses/${entry.slug}`;
+  const stopNames = course.stops.filter((stop) => !isMealStop(stop)).slice(0, 3).map((stop) => stop.name).join(" · ");
+  const description = clampDescription(
+    `${course.title} 방문 순서와 ${placeCount}곳의 여행 동선. ${stopNames}. 예상 소요시간 ${course.totalDuration}, 이동 거리 ${course.distance}, 추천 시간대와 예상 비용을 확인하세요.`
+  );
 
   return {
-    title: `${course.title} — ${course.subtitle}`,
-    description: clampDescription(
-      `${course.description} 총 ${placeCount}곳 · ${course.totalDuration} · ${course.distance}.`
-    ),
+    title: `${course.title} | 서울 여행 코스·동선·소요시간`,
+    description,
     keywords: [...course.tags, course.title, "서울 여행 코스", "서울 코스 추천"],
     alternates: { canonical: path },
     openGraph: {
       title: `${course.title} | ${SITE_NAME}`,
-      description: clampDescription(course.description),
+      description,
       url: absoluteUrl(path),
       type: "article",
       images: [{ url: hero, alt: `${course.title} 코스` }],
     },
-    twitter: { card: "summary_large_image", images: [hero] },
+    twitter: { card: "summary_large_image", title: course.title, description, images: [hero] },
   };
 }
 
@@ -131,6 +135,18 @@ export default async function CourseDetailPage({ params }: Props) {
         </div>
 
         <p className="mt-6 text-[15px] leading-relaxed text-[#44403C]">{course.description}</p>
+        <p className="mt-4 rounded-xl border border-[#FDECC8] bg-white px-4 py-3 text-sm leading-relaxed text-[#44403C]">
+          <strong className="text-[#1B3A6B]">주요 방문 순서</strong><br />
+          {placeStops.map((stop, index) => {
+            const linked = spotFor(stop.name);
+            return (
+              <span key={`${stop.name}-${index}`}>
+                {index > 0 && " → "}
+                {linked ? <Link href={`/spots/${linked.slug}`} className="text-[#B45309] underline underline-offset-2">{stop.name}</Link> : stop.name}
+              </span>
+            );
+          })}
+        </p>
 
         <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[#FDECC8] bg-[#FDECC8] sm:grid-cols-3">
           {[
@@ -150,10 +166,10 @@ export default async function CourseDetailPage({ params }: Props) {
 
         <p className="mt-5 text-sm text-[#78716C]">
           출발 전{" "}
-          <Link href="/" className="font-semibold text-[#B45309] underline underline-offset-2">
+          <MapLink className="font-semibold text-[#B45309] underline underline-offset-2">
             실시간 혼잡도 지도
-          </Link>
-          에서 각 장소가 지금 얼마나 붐비는지 확인하면 대기 시간을 크게 줄일 수 있습니다.
+          </MapLink>
+          에서 가까운 조회 구역의 혼잡도를 확인해 방문 순서를 정할 수 있습니다. 시설별 대기 시간과는 차이가 있습니다.
         </p>
 
         {course.tags.length > 0 && (
@@ -256,6 +272,7 @@ export default async function CourseDetailPage({ params }: Props) {
           </section>
         )}
       </article>
+      <BottomBanner />
     </>
   );
 }

@@ -14,6 +14,7 @@
     "bus": "남산순환버스 01A번, 01B번 이용  * 남산공원 생태 환경 보호 일환으로 승용차량 통행 제한",
     "parking": null,
     "image": "/spots/1.jpg",
+    "thumb": "/spots/thumb/1.webp",
     "spotCategory": "전망대·산",
     "bestTime": "night"
   },
@@ -32,6 +33,7 @@
     "bus": "경복궁 정류장 하차 도보 이용",
     "parking": null,
     "image": "/spots/2.jpg",
+    "thumb": "/spots/thumb/2.webp",
     "spotCategory": "고궁·역사",
     "bestTime": "day"
   },
@@ -50,6 +52,7 @@
     "bus": "동작실버센터 정류장, 흑석동효사정 하차 도보 5분",
     "parking": "용양봉저정공원 주차장 도보 5분",
     "image": "/spots/3.jpg",
+    "thumb": "/spots/thumb/3.webp",
     "spotCategory": "전망대·산",
     "bestTime": "night"
   },
@@ -68,6 +71,7 @@
     "bus": "창경궁 정류장 하차 도보 이용",
     "parking": null,
     "image": "/spots/4.jpg",
+    "thumb": "/spots/thumb/4.webp",
     "spotCategory": "고궁·역사",
     "bestTime": "day"
   },
@@ -86,6 +90,7 @@
     "bus": null,
     "parking": "북악팔각정 주차장 (유료)",
     "image": "/spots/5.jpg",
+    "thumb": "/spots/thumb/5.webp",
     "spotCategory": "전망대·산",
     "bestTime": "night"
   },
@@ -104,6 +109,7 @@
     "bus": "창덕궁 정류장 하차 도보 이용",
     "parking": null,
     "image": "/spots/6.jpg",
+    "thumb": "/spots/thumb/6.webp",
     "spotCategory": "고궁·역사",
     "bestTime": "day"
   },
@@ -122,6 +128,7 @@
     "bus": "여의도 순복음교회 앞 / 여의도공원 앞 버스정류장 하차 도보 이용",
     "parking": null,
     "image": "/spots/7.jpg",
+    "thumb": "/spots/thumb/7.webp",
     "spotCategory": "한강·다리",
     "bestTime": "any"
   },
@@ -140,6 +147,7 @@
     "bus": "마을버스 종로02",
     "parking": "정독도서관 주차장 등 인근 유료주차장 이용",
     "image": "/spots/8.jpg",
+    "thumb": "/spots/thumb/8.webp",
     "viewpoint": [
       "북촌 한옥마을 중 '북촌 6경'에 해당하는 지점에서 내려다보는 뷰."
     ],
@@ -161,6 +169,7 @@
     "bus": "시청.서울신문사(02137, 02706) 하차 / 간선 : 101,150,501,506,708 / 지선 : 1711,7016 / 순환 : 01A",
     "parking": "청계광장에는 별도의 주차장이 없습니다. 대중교통이나 인근 주차장을 이용하여 주시기 바랍니다.",
     "image": "/spots/9.jpg",
+    "thumb": "/spots/thumb/9.webp",
     "viewpoint": [
       "청계천 산책로에서 두물다리를 바라보는 뷰.",
       "청계천 모전교의 중앙에서 청계광장을 바라보는 뷰."
@@ -183,6 +192,7 @@
     "bus": "(북단) 버스정류장 뚝섬서울숲 정류장 하차 후 도보 이용, (남단) 압구정중고등학교 정류장 하차 후 도보 이용",
     "parking": null,
     "image": "/spots/10.jpg",
+    "thumb": "/spots/thumb/10.webp",
     "spotCategory": "한강·다리",
     "bestTime": "night"
   },
@@ -201,6 +211,7 @@
     "bus": "(북단) 버스정류장 강변한신코아 정류장 하차 후 도보 이용 / (남단) 버스정류장 여의도공원 정류장 하차 후 도보 이용",
     "parking": null,
     "image": "/spots/11.jpg",
+    "thumb": "/spots/thumb/11.webp",
     "spotCategory": "한강·다리",
     "bestTime": "night"
   },
@@ -219,6 +230,7 @@
     "bus": "마포구청역 버스정류장 하차 도보 이용",
     "parking": null,
     "image": "/spots/12.jpg",
+    "thumb": "/spots/thumb/12.webp",
     "spotCategory": "한강·다리",
     "bestTime": "night"
   },
@@ -237,6 +249,7 @@
     "bus": "이촌동한강맨션, 동부이촌동, 한강대교전망카페 등 버스정류장 하차 도보 이용",
     "parking": null,
     "image": "/spots/13.jpg",
+    "thumb": "/spots/thumb/13.webp",
     "spotCategory": "한강·다리",
     "bestTime": "any"
   },
@@ -255,6 +268,7 @@
     "bus": "힐튼호텔, 백범광장(힐튼호텔방면) 정류장 하차 도보 이용",
     "parking": null,
     "image": "/spots/14.jpg",
+    "thumb": "/spots/thumb/14.webp",
     "viewpoint": [
       "남산타워가 정면으로 보이는 위치.",
       "서울성곽과 남산, 남산타워가 한 눈에 담김."
@@ -277,6 +291,7 @@
     "bus": "버스정류장 사육신공원 정류장 하차 도보 이용",
     "parking": null,
     "image": "/spots/15.jpg",
+    "thumb": "/spots/thumb/15.webp",
     "viewpoint": [
       "여의도와 한강 수변의 모습을 조망할 수 있어요."
     ],
@@ -298,6 +313,7 @@
     "bus": "용산구청.이태원시장 또는 녹사평역 정류장 하차",
     "parking": "이태원1동 노상 공영주차장 등 인근 유료 주차장 이용",
     "image": "/spots/16.jpg",
+    "thumb": "/spots/thumb/16.webp",
     "viewpoint": [
       "남산서울타워를 정면으로 바라보며 이태원 일대의 화려한 야경을 볼수 있어요."
     ],
@@ -319,6 +335,7 @@
     "bus": "문화비축기지 정류장 하차 도보 이용",
     "parking": null,
     "image": "/spots/17.jpg",
+    "thumb": "/spots/thumb/17.webp",
     "spotCategory": "공원·정원",
     "bestTime": "day"
   },
@@ -337,6 +354,7 @@
     "bus": "숭례문 또는 남대문시장 정류장 하차 도보 이용",
     "parking": null,
     "image": "/spots/18.jpg",
+    "thumb": "/spots/thumb/18.webp",
     "viewpoint": [
       "숭례문이 정면으로 보이는 위치에서 찍은 사진이에요 도심의 빌딩숲과 대비되는 따스한 빛의 숭례문을 감상할 수 있어요."
     ],
@@ -358,6 +376,7 @@
     "bus": "마을버스 용산03",
     "parking": "이태원2동 공영주차장 (유료)",
     "image": "/spots/19.jpg",
+    "thumb": "/spots/thumb/19.webp",
     "viewpoint": [
       "조용한 서울의 밤과 도심의 빌딩숲이 보이는 뷰포인트에서 찍은 사진이에요. 이태원의 화려한 야경과는 또 다른 매력을 느낄 수 있어요."
     ],
@@ -379,6 +398,7 @@
     "bus": "버스정류장 노들섬에서 하차 도보 이용",
     "parking": "유료주차(서측 69대, 동측 21대), 주차 문의 : 02-2105-2415  * 주차장이 협소로 대중교통 이용 권장",
     "image": "/spots/20.jpg",
+    "thumb": "/spots/thumb/20.webp",
     "spotCategory": "한강·다리",
     "bestTime": "any"
   },
@@ -397,6 +417,7 @@
     "bus": "세종문화회관, KT광화문지사 정류장 하차 도보 이용",
     "parking": null,
     "image": "/spots/21.jpg",
+    "thumb": "/spots/thumb/21.webp",
     "spotCategory": "도심·거리",
     "bestTime": "any"
   },
@@ -415,6 +436,7 @@
     "bus": "난지천공원에서 하늘공원 정상까지 맹꽁이 전기차 탑승",
     "parking": "운영시간 09:00 - 22:00 (이후 시간 무료 개방)",
     "image": "/spots/22.jpg",
+    "thumb": "/spots/thumb/22.webp",
     "spotCategory": "공원·정원",
     "bestTime": "any"
   },
@@ -433,6 +455,7 @@
     "bus": "동대문역사문화공원, 동대문디자인플라자 정류장 하차",
     "parking": null,
     "image": "/spots/23.jpg",
+    "thumb": "/spots/thumb/23.webp",
     "viewpoint": [
       "동대문 디자인 플라자 입구인 동상이 있는 곳"
     ],
@@ -454,6 +477,7 @@
     "bus": null,
     "parking": "잠원한강공원 제6주차장",
     "image": "/spots/24.jpg",
+    "thumb": "/spots/thumb/24.webp",
     "viewpoint": [
       "그라스 정원 앞쪽 벤치에서 이태원을 바라보는걸 추천해요."
     ],
@@ -475,6 +499,7 @@
     "bus": null,
     "parking": null,
     "image": "/spots/25.jpg",
+    "thumb": "/spots/thumb/25.webp",
     "viewpoint": [
       "어느 위치에서도 서울을 한 눈에 바라볼 수 있음. (서울로 개발자 추천공간)"
     ],
@@ -496,6 +521,7 @@
     "bus": "마을버스 마포07",
     "parking": "인근 노상 공영주차장 등 이용",
     "image": "/spots/26.jpg",
+    "thumb": "/spots/thumb/26.webp",
     "spotCategory": "공원·정원",
     "bestTime": "night"
   },
@@ -514,6 +540,7 @@
     "bus": "반포한강공원, 반포대교남단 한강시민공윈 입구 버스정류장 하차 도보 이용",
     "parking": null,
     "image": "/spots/27.jpg",
+    "thumb": "/spots/thumb/27.webp",
     "spotCategory": "한강·다리",
     "bestTime": "night"
   },
@@ -532,6 +559,7 @@
     "bus": "지선 1020, 7022, 7212 (윤동주문학관 하차)",
     "parking": "주차 불가 (대중교통 권장)",
     "image": "/spots/28.jpg",
+    "thumb": "/spots/thumb/28.webp",
     "viewpoint": [
       "높은 고도에서 내려다보는 서울 도심의 뷰."
     ],
@@ -553,6 +581,7 @@
     "bus": "삼성역.코엑스 또는 무역센터 정류장 하차",
     "parking": "스타필드 코엑스몰 주차장 이용 (유료, 매장 이용 금액별 무료 주차 시간 적용)",
     "image": "/spots/29.jpg",
+    "thumb": "/spots/thumb/29.webp",
     "viewpoint": [
       "13m 높이의 천장까지 닿아있는 거대한 서가와 은은한 실내조명이 어우러져 압도적이면서도 따뜻한 분위기를 자아내며, 에스컬레이터를 통해 오르내리며 공간 전체의 입체감을 한눈에 조망할 수 있는 뷰."
     ],
@@ -574,6 +603,7 @@
     "bus": "반포대교 남단 정류장 하차 도보 이용",
     "parking": null,
     "image": "/spots/30.jpg",
+    "thumb": "/spots/thumb/30.webp",
     "spotCategory": "한강·다리",
     "bestTime": "night"
   },
@@ -592,6 +622,7 @@
     "bus": "2, 6호선 합정역 1번 출구 앞 버스정류장에서 마포16번 버스 탑승 후 '망원유수지, 마포구민체육센터' 버스정류장 하차 후 도보 7분",
     "parking": "운영시간 06:00 ~ 24:00 (유료 운영) 안내 문의처 070-7778-6678",
     "image": "/spots/31.jpg",
+    "thumb": "/spots/thumb/31.webp",
     "viewpoint": [
       "서울함의 선미와 옆면이 보이는 위치이며 성산대교까지 조망 가능."
     ],
@@ -613,6 +644,7 @@
     "bus": "낙산공원(낙산삼거리방면), 혜화역 마로니애공원 정류장 하차 도보 이용",
     "parking": "운영시간 상시 (일반 26대, 장애인 1대)",
     "image": "/spots/32.jpg",
+    "thumb": "/spots/thumb/32.webp",
     "spotCategory": "전망대·산",
     "bestTime": "night"
   },
@@ -631,6 +663,7 @@
     "bus": "세종문화회관, KT광화문지사 정류장 하차 도보 이용",
     "parking": null,
     "image": "/spots/33.jpg",
+    "thumb": "/spots/thumb/33.webp",
     "spotCategory": "미술관·박물관",
     "bestTime": "any"
   },
@@ -649,6 +682,7 @@
     "bus": "용산역 또는 신용산역 정류장 하차 후 도보 이용",
     "parking": "인근 공영주차장 또는 아이파크몰 주차장 이용 (대중교통 권장)",
     "image": "/spots/34.jpg",
+    "thumb": "/spots/thumb/34.webp",
     "viewpoint": [
       "도심 한복판에서 땡땡거리는 소리와 함께 기차가 지나가는 레트로한 철길 골목 풍경과 아날로그 감성이 묻어나는 뷰."
     ],
@@ -670,6 +704,7 @@
     "bus": "마을버스 강남01 (삼성해맞이공원 정류장 하차)",
     "parking": "공원 내 주차 불가 (인근 공영주차장 이용 및 대중교통 권장)",
     "image": "/spots/35.jpg",
+    "thumb": "/spots/thumb/35.webp",
     "viewpoint": [
       "언덕 위 탁 트인 데크 전망대에서 한강 물줄기를 따라 잠실 올림픽주경기장과 롯데월드타워, 청담대교의 화려한 야경을 파노라마로 조망할 수 있는 곳."
     ],
@@ -691,6 +726,7 @@
     "bus": "반포한강공원.세빛섬 정류장(740번 등) 하차",
     "parking": "반포한강공원 제2, 3주차장 (유료)",
     "image": "/spots/36.jpg",
+    "thumb": "/spots/thumb/36.webp",
     "viewpoint": [
       "머리 위로 쏟아지는 반포대교 달빛무지개분수를 가장 가까이서 감상하며, 한강 수면에 반사되는 조명과 남산서울타워가 어우러진 생동감 넘치는 뷰."
     ],
@@ -712,6 +748,7 @@
     "bus": "(북단) 버스정류장 금강병원, 반도아파트 정류장 하차 후 도보 이용, (남단) 버스정류장 동작역, 국립현충원 정류장 하차 후 도보 이용",
     "parking": null,
     "image": "/spots/37.jpg",
+    "thumb": "/spots/thumb/37.webp",
     "spotCategory": "한강·다리",
     "bestTime": "night"
   },
@@ -730,6 +767,7 @@
     "bus": "동대문 정류장 하차 도보 이용",
     "parking": null,
     "image": "/spots/38.jpg",
+    "thumb": "/spots/thumb/38.webp",
     "spotCategory": "공원·정원",
     "bestTime": "night"
   },
@@ -748,6 +786,7 @@
     "bus": "버스정류장 겸재정원미술관, 마곡나루역 정류장 하차 도보 이용",
     "parking": "운영시간 08:00 - 21:00 (지상 주차장은 24시간 이용 가능)",
     "image": "/spots/39.jpg",
+    "thumb": "/spots/thumb/39.webp",
     "viewpoint": [
       "유리온실의 디자인이 원형으로 되어있어 공원방향과 입구 쪽에서도 바라볼 수 있음."
     ],
@@ -769,6 +808,7 @@
     "bus": "버스정류장 시청덕수궁 도보 3분",
     "parking": null,
     "image": "/spots/40.jpg",
+    "thumb": "/spots/thumb/40.webp",
     "viewpoint": [
       "대한문을 지나서 서울시립미술관 방면으로 걸어가는 돌담길."
     ],
@@ -790,6 +830,7 @@
     "bus": "광나루 한강공원 2주차장(강동구 천호동 483-8), 광나루 한강공원 3주차장(송파구 풍납동 49-2)",
     "parking": null,
     "image": "/spots/41.jpg",
+    "thumb": "/spots/thumb/41.webp",
     "spotCategory": "한강·다리",
     "bestTime": "night"
   },
@@ -808,6 +849,7 @@
     "bus": "마을버스 종로09 (수성동계곡 하차 후 도보)",
     "parking": "인왕산 초소책방 주차장 등 (공간 매우 협소, 대중교통 권장)",
     "image": "/spots/42.jpg",
+    "thumb": "/spots/thumb/42.webp",
     "viewpoint": [
       "서울시를 검색 하면 가장 많이 나오는 사진을 볼수있는 곳!!."
     ],
@@ -829,6 +871,7 @@
     "bus": "강변역.강변테크노마트 정류장 하차 도보 이용",
     "parking": "강변테크노마트 주차장 이용 (유료)",
     "image": "/spots/43.jpg",
+    "thumb": "/spots/thumb/43.webp",
     "viewpoint": [
       "강변테크노마트 옥상정원에서 한강과 올림픽대교, 멀리 잠실 롯데월드타워까지 어우러진 야경을 무료로 조망할 수 있는 숨은 뷰포인트."
     ],
@@ -850,6 +893,7 @@
     "bus": "자양4동주민센터 앞 / 신자초등학교 앞 버스정류장 하차 도보 이용",
     "parking": null,
     "image": "/spots/44.jpg",
+    "thumb": "/spots/thumb/44.webp",
     "viewpoint": [
       "뚝섬 한강공원에서 자벌레와 가까이 위치한 청담대교 아래 조망점에서 바라본 뷰."
     ],
@@ -871,6 +915,7 @@
     "bus": "옥수삼성아파트(04-131) 정류장 하차 후 도보 이용",
     "parking": "전용 주차장 없음 (인근 옥수역 공영 주차장 이용 권장)",
     "image": "/spots/46.jpg",
+    "thumb": "/spots/thumb/46.webp",
     "spotCategory": "전망대·산",
     "bestTime": "night"
   },
@@ -889,6 +934,7 @@
     "bus": "선유도 정류장 하차 도보 이용  * 장애인주차만 가능, 일반차량의 경우 양화한강공원3주차장 이용",
     "parking": null,
     "image": "/spots/47.jpg",
+    "thumb": "/spots/thumb/47.webp",
     "spotCategory": "공원·정원",
     "bestTime": "any"
   },
@@ -907,6 +953,7 @@
     "bus": "사가정역·용마산역 인근 정류장 하차 후 도보 이동 (차량 접근 불가 구간)",
     "parking": "인근 공영주차장 이용 (망우역사문화공원, 용마폭포공원 등 / 주차공간 협소해 대중교통 권장)",
     "image": "/spots/48.jpg",
+    "thumb": "/spots/thumb/48.webp",
     "viewpoint": [
       "지상 최대 12m 높이, 길이 약 160m의 목재 데크를 따라 숲 위를 걷듯 오르면 남산N서울타워부터 봉화산·도봉산·북한산까지 이어지는 서울 북부 산줄기와 도심 야경이 파노라마로 펼쳐진다."
     ],
@@ -928,6 +975,7 @@
     "bus": "‘경춘선숲길.화랑대역공원’ 버스정류장 하차 (간선버스 202 / 지선버스 1155, 2212 / 일반버스 115 / 마을버스 82A, 82B)",
     "parking": null,
     "image": "/spots/49.jpg",
+    "thumb": "/spots/thumb/49.webp",
     "viewpoint": [
       "체험코스로 조성해 놓아서 걸어다니며 눈높이에서 조망할 수 있는 요소가 매우 많음."
     ],
@@ -949,6 +997,7 @@
     "bus": "‘세종대학교’ 정류소 하차",
     "parking": "운영시간 05:00-22:00",
     "image": "/spots/50.jpg",
+    "thumb": "/spots/thumb/50.webp",
     "spotCategory": "공원·정원",
     "bestTime": "night"
   },
@@ -967,6 +1016,7 @@
     "bus": "(북단) 버스정류장 마포구청역 하차 후 도보 / (남단) 버스정류장 양평동한솔아파트 하차 후 도보",
     "parking": null,
     "image": "/spots/51.jpg",
+    "thumb": "/spots/thumb/51.webp",
     "spotCategory": "한강·다리",
     "bestTime": "night"
   },
@@ -985,6 +1035,7 @@
     "bus": "북서울꿈의숲 정류장 하차 (간선 100, 111, 147, 172, 6011 / 마을버스 강북09, 강북11 등)",
     "parking": "동문·서문 주차장 2개소 총 386면 (유료, 10분당 300원 / 4~11월 주말·공휴일 혼잡으로 대중교통 권장)",
     "image": "/spots/52.jpg",
+    "thumb": "/spots/thumb/52.webp",
     "viewpoint": [
       "지상 49.7m 높이의 전망대에 오르면 북한산·도봉산·수락산으로 이어지는 능선과 서울 도심의 야경이 파노라마로 펼쳐진다."
     ],
@@ -1006,6 +1057,7 @@
     "bus": null,
     "parking": null,
     "image": "/spots/53.jpg",
+    "thumb": "/spots/thumb/53.webp",
     "viewpoint": [
       "소월로 언덕길에서 해방촌 일대와 낮게 이어진 주택가 지붕 너머로 도심 야경이 펼쳐지는 뷰."
     ],
@@ -1027,6 +1079,7 @@
     "bus": "국립중앙박물관 정류장 하차 도보 이용",
     "parking": "박물관 내 주차장 이용 (유료)",
     "image": "/spots/54.jpg",
+    "thumb": "/spots/thumb/54.webp",
     "spotCategory": "미술관·박물관",
     "bestTime": "day"
   },
@@ -1045,6 +1098,7 @@
     "bus": "서울숲 정류장 하차 도보 이용",
     "parking": "서울숲 주차장 이용 (유료)",
     "image": "/spots/55.jpg",
+    "thumb": "/spots/thumb/55.webp",
     "spotCategory": "공원·정원",
     "bestTime": "any"
   },
@@ -1063,6 +1117,7 @@
     "bus": "석촌호수·롯데월드 정류장 하차 도보 이용",
     "parking": "인근 공영·롯데월드 주차장 이용 (유료 / 호수 전용 주차장 없음, 대중교통 권장)",
     "image": "/spots/56.jpg",
+    "thumb": "/spots/thumb/56.webp",
     "spotCategory": "공원·정원",
     "bestTime": "any"
   }

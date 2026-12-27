@@ -140,7 +140,7 @@ export async function GET() {
     tel: r.tel || undefined,
     bus: r.bus || undefined,
     parking: r.parking || undefined,
-    thumbnail: r.image || null,
+    thumbnail: r.thumb || r.image || null,
     viewpoint: r.viewpoint || undefined,
   }));
 

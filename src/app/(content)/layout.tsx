@@ -17,7 +17,7 @@ export default function ContentLayout({ children }: { children: React.ReactNode 
         <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-3 sm:px-6">
           <Link href="/" className="flex items-center gap-2 shrink-0">
             <Image
-              src="/icons/logo.png"
+              src="/icons/logo.webp"
               alt=""
               width={28}
               height={28}

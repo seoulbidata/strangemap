@@ -436,7 +436,7 @@ function RecoCard({
         <div className="h-[132px] max-md:h-[108px] overflow-hidden relative bg-[#F4F2EC]">
           {poi.thumbnail ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={poi.thumbnail} alt={poi.name} className="w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" src={poi.thumbnail} alt={poi.name} className="w-full h-full object-cover" />
           ) : (
             <div className="w-full h-full bg-map-raised flex items-center justify-center">
               <span className="text-[11px] text-map-muted text-center px-4 leading-tight">{poi.name}</span>

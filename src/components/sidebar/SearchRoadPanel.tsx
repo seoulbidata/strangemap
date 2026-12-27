@@ -234,15 +234,17 @@ async function fetchStepCongestion(step: TransitPath): Promise<CongestionInfo | 
     if (!res.ok) return undefined;
     const data = await res.json();
     // bus/realtime이 반환하는 reride 기반 congestion 객체를 직접 사용
-    if (data.congestion?.score != null) {
+    if (data.congestion?.score != null && !data.congestion.unavailable) {
       return {
         score: Number(data.congestion.score),
         label: String(data.congestion.label ?? ""),
         color: String(data.congestion.color ?? ""),
         source: String(data.congestion.source ?? "seoulBusRealtime"),
-        unavailable: Boolean(data.congestion.unavailable),
       };
     }
+    // 실시간 값이 없으면 같은 노선·시간대의 통계 혼잡도로 대신한다.
+    const routeCongestion = await fetchBusRouteCongestion(step);
+    if (routeCongestion) return routeCongestion;
     return {
       score: 0,
       label: "정보 없음",
@@ -488,8 +490,10 @@ async function fetchBusRouteCongestion(step: TransitPath): Promise<CongestionInf
   if (step.mode !== "bus" || !step.fromId) return undefined;
 
   try {
-    const params = new URLSearchParams({ stationId: step.fromId });
-    if (step.routeId) params.set("routeId", step.routeId);
+    const params = new URLSearchParams({
+      stationId: step.fromId,
+      routeName: cleanBusRouteName(step.lineName),
+    });
     const res = await fetch(`/api/bus/route-congestion?${params}`);
     if (!res.ok) return undefined;
     const data = await res.json();

@@ -534,7 +534,7 @@ export default function MapView() {
           map: mapInstance.current,
           title: poi.name,
           icon: {
-            content: `<img src="/markers/marker-spot.png" style="width:26px;height:26px;cursor:pointer;display:block;" />`,
+            content: `<img src="/markers/marker-spot.webp" style="width:26px;height:26px;cursor:pointer;display:block;" />`,
             anchor: new naver.maps.Point(8, 8),
           },
         });

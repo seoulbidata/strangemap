@@ -89,6 +89,8 @@ function SeoulSpotCard({ poi, onSelect }: { poi: POIItem; onSelect: () => void }
         {poi.thumbnail && !imgError ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
+            loading="lazy"
+            decoding="async"
             src={poi.thumbnail}
             alt={poi.name}
             className="w-full h-full object-cover"

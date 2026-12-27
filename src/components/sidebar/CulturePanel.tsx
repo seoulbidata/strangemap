@@ -80,7 +80,7 @@ export default function CulturePanel({ pois, onSelectPOI }: Props) {
                     {poi.thumbnail && (
                       <div className="relative h-44 bg-center bg-cover overflow-hidden">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={poi.thumbnail} alt={poi.name} className="w-full h-full object-cover" />
+                        <img loading="lazy" decoding="async" src={poi.thumbnail} alt={poi.name} className="w-full h-full object-cover" />
                         <div className="absolute top-3.5 left-3.5">
                           <HeroChip>{categoryLabel(poi.normalizedCategory ?? poi.category, locale)}</HeroChip>
                         </div>

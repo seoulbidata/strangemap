@@ -32,11 +32,11 @@ export function normalizeCategory(codename: string): CultureCategory {
 }
 
 export const CATEGORY_MARKER: Record<CultureCategory, string> = {
-  공연: "/markers/marker-performance.png",
-  전시: "/markers/marker-exhibition.png",
-  "교육/체험": "/markers/marker-experience.png",
-  축제: "/markers/marker-festival.png",
-  음악: "/markers/marker-music.png",
+  공연: "/markers/marker-performance.webp",
+  전시: "/markers/marker-exhibition.webp",
+  "교육/체험": "/markers/marker-experience.webp",
+  축제: "/markers/marker-festival.webp",
+  음악: "/markers/marker-music.webp",
 };
 
 export const CATEGORY_COLOR: Record<CultureCategory, { bg: string; text: string; active: string }> = {
